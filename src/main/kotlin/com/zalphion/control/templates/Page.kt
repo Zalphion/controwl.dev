@@ -69,7 +69,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
 
                 div("col-md-6 order-1 order-md-2") {
                     div("links") {
-                        a(href = "https://github.com/Zalphion/Controwl-www") {
+                        a(href = "https://github.com/Zalphion/controwl.dev") {
                             target = "_blank"
                             i("bi bi-github me-2")
                             +"Site Repository"
