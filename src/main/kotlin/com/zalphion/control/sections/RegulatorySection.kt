@@ -68,16 +68,18 @@ fun FlowContent.regulatorySection() = div("row g-4") {
                 }
                 body {
                     p {
-                        +"""Zalphion was founded partly in response to the systematic eradication of the Software Engineering profession.
-Like most people, we use it to make work easier, but don't tolerate any vibe coding, or Agenetic "Engineering".
-Almost all work is performed by hand, where AI assists only with small isolated queries."""
+                        +"""Zalphion was founded partly in response to the industry-wide collapse of the Software Engineering Profession.
+We believe the rush to replace skilled professionals will eventually doom products to collapse under their own technical debt; with
+no senior engineers left to fix them, and no junior engineers ready to replace those who were discarded.
+At Zalphion, we don't tolerate any vibe coding nor Agenetic Systems.
+Instead, we make limited use of LLM chats to amplify our understanding rather than replace it."""
                     }
 
                     strong { +"For Example:" }
                     listBuilder("bi bi-check2 text-success") {
                         item("Do you see any race conditions in this caching filter?")
-                        item("Why is this div not centered?")
-                        item("I'm contemplating eliminating Flyway in order to exclude it's reflection and transitive bloat")
+                        item("I'm having trouble getting these elements to vertically align.  What am I doing wrong?")
+                        item("KSUIDs are starting to lead to case-sensitivity issues.  Is there an alterative format that retains time ordering")
                     }
 
                     strong("mt-4") { +"But Not:" }
@@ -145,7 +147,7 @@ Almost all work is performed by hand, where AI assists only with small isolated 
                         item("We use only essential cookies")
                         item("Our servers and data are located in Canada, but we operate a worldwide CDN")
                         item("Data is encrypted at rest and in transit over the public internet")
-                        item("We use Paddle as our Billing Service, and share only the legally necessary data")
+                        item("We use Paddle as our Billing Service, and share only the data necessary to operate it")
                         item("Deleted resources have their data removed from active systems immediately")
                         item("Self-Hosted Deployments share only the data necessary for licencing")
                     }
