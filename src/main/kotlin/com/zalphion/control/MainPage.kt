@@ -1,8 +1,9 @@
 package com.zalphion.control
 
 import com.zalphion.control.model.LinkData
-import com.zalphion.control.model.PaddleConfig
+import com.zalphion.control.paddle.PaddleConfig
 import com.zalphion.control.model.SectionId
+import com.zalphion.control.paddle.LineItemDto
 import com.zalphion.control.sections.aboutSection
 import com.zalphion.control.sections.compareSection
 import com.zalphion.control.sections.capabilitiesSection
@@ -23,7 +24,7 @@ private val SECTION_SDKS = SectionId("sdks")
 private val SECTION_FAQ = SectionId("faq")
 private val SECTION_REGULATORY = SectionId("regulatory")
 
-fun mainPage(paddleConfig: PaddleConfig) = createHTML().html {
+fun mainPage(paddleConfig: PaddleConfig, prices: Collection<LineItemDto>) = createHTML().html {
     page(
         subtitle = "Feature Flags for Developers",
         links = listOf(
@@ -54,7 +55,7 @@ fun mainPage(paddleConfig: PaddleConfig) = createHTML().html {
         }
 
         pageSection(SECTION_PRICING, "Pricing") {
-            pricingSection(paddleConfig)
+            pricingSection(paddleConfig, prices)
         }
 
         pageSection(SECTION_FAQ, "FAQ") {

@@ -1,83 +1,43 @@
 package com.zalphion.control.sections
 
 import com.zalphion.control.APP_URI
+import com.zalphion.control.components.bsSelect
 import com.zalphion.control.lib.alpineClasses
-import com.zalphion.control.lib.alpineDebugXData
 import com.zalphion.control.lib.ariaLabel
-import com.zalphion.control.model.PaddleConfig
 import com.zalphion.control.lib.xData
+import com.zalphion.control.paddle.PaddleConfig
 import com.zalphion.control.lib.xIf
-import com.zalphion.control.lib.xInit
 import com.zalphion.control.lib.xModel
 import com.zalphion.control.lib.xText
+import com.zalphion.control.paddle.CurrencyCode
+import com.zalphion.control.paddle.LineItemDto
+import com.zalphion.control.paddle.ProductId
 import kotlinx.html.*
+import org.http4k.format.Moshi
 
 private const val FLAG_HOSTED = "hosted"
 
 fun FlowContent.pricingSection(
     config: PaddleConfig,
-    debug: Boolean = false,
+    items: Collection<LineItemDto>,
+    defaultCurrencyCode: CurrencyCode = "EUR"
 ) = div {
+    val data: Map<ProductId, Map<CurrencyCode, String>> = items.groupBy { it.price.product_id }.map { [productId, items] ->
+        productId to items.groupBy { it.price.unit_price.currency_code }.map { [currencyCode, items] ->
+            currencyCode to items.first().formatted_unit_totals.subtotal
+        }.toMap()
+    }.toMap()
+
+    println(data)
+
     xData = """{
-        $FLAG_HOSTED: false,
-        currencyCode: 'EUR',
-        prices: {},
-        getFormatter() {
-            return new Intl.NumberFormat(undefined, { style: 'currency', currency: this.currencyCode })
-        },
-        getCurrencySymbol() {
-            return this.getFormatter().formatToParts(0)
-                .find(part => part.type === 'currency')?.value ?? this.currencyCode;
-        },
-        formatPrice(id) {
-            const item = this.prices[id]
-            if (!item) return null
-            
-            // Intl.NumberFormat handles correct decimal places (e.g. 0 decimals for JPY)
-            const formatter = this.getFormatter()
-            const decimalDigits = formatter.resolvedOptions().maximumFractionDigits
-            const divisor = Math.pow(10, decimalDigits)
-            const value = item.subtotal / divisor
-            
-            // Drop cents if it's a whole number, otherwise keep full fraction digits (e.g. 29 vs 29.50)
-            const minFractionDigits = Number.isInteger(value) ? 0 : decimalDigits;
-                
-            return new Intl.NumberFormat(undefined, {
-                minimumFractionDigits: minFractionDigits,
-                maximumFractionDigits: decimalDigits
-            }).format(value);
-        }
+        hosted: false,
+        currencyCode: '$defaultCurrencyCode',
+        data: ${Moshi.asFormatString(data)}
     }"""
-    xInit = """
-        Paddle.Environment.set('${config.environment}')
-        Paddle.Initialize({
-            token: '${config.clientToken}'
-        })
-        
-        Paddle.PricePreview({
-            items: [
-                { priceId: '${config.cloudStandardPriceId}', quantity: 1 },
-                { priceId: '${config.cloudUltimatePriceId}', quantity: 1 },
-                { priceId: '${config.hostedStandardPriceId}', quantity: 1 },
-                { priceId: '${config.hostedUltimatePriceId}', quantity: 1 }
-            ]
-        }).then((result) => {
-            const items = result.data.details.lineItems;
-            for (item of items) {
-                prices[item.price.id] = {
-                    subtotal: item.totals.subtotal,
-                    formatted: item.formattedTotals.subtotal
-                }
-            }
-        }).catch((error) => {
-            console.error(error)
-        })
-    """
 
-    alpineDebugXData(debug = debug)
-
-    div("text-center mb-5") {
-        div("price-toggle d-inline-flex align-items-center gap-3") {
+    div("row gy-4 justify-content-center") {
+        div("col-auto price-toggle d-inline-flex align-items-center gap-3") {
             span {
                 alpineClasses("active" to "!$FLAG_HOSTED")
                 +"Cloud"
@@ -95,12 +55,24 @@ fun FlowContent.pricingSection(
             }
         }
 
-        div("mt-3") {
-            xIf(FLAG_HOSTED) {
-                p { +"Host on your own network. Take full control of access and availability." }
-            }.orElse {
-                p { +"Let us do the heavy lifting for you. Simple and efficient." }
-            }
+        div("col-auto") {
+            bsSelect(
+                listOf(
+                    "AUD" to "AUD",
+                    "CAD" to "CAD",
+                    "EUR" to "EUR",
+                    "GBP" to "GBP",
+                    "USD" to "USD"
+                ), selectedExpression = "currencyCode"
+            )
+        }
+    }
+
+    div("row text-center mt-3 mb-3") {
+        xIf(FLAG_HOSTED) {
+            p { +"Host on your own network. Take full control of access and availability." }
+        }.orElse {
+            p { +"Let us do the heavy lifting for you. Simple and efficient." }
         }
     }
 
@@ -109,7 +81,8 @@ fun FlowContent.pricingSection(
             price(
                 name = "Free",
                 description = "Yours to Keep Forever",
-                priceId = null,
+                productId = null,
+                defaultAmount = "Free",
                 featuresHeading = "Includes:",
                 features = listOf(
                     "4 Feature Flags",
@@ -123,7 +96,8 @@ fun FlowContent.pricingSection(
             price(
                 name = "Standard",
                 description = "Unlock Unlimited Access",
-                priceId = config.hostedStandardPriceId,
+                productId = config.hostedStandard.id,
+                defaultAmount = data.getValue(config.hostedStandard.id).getValue(defaultCurrencyCode),
                 recommended = true,
                 featuresHeading = "Everything in Free, plus:",
                 features = listOf(
@@ -135,7 +109,8 @@ fun FlowContent.pricingSection(
             price(
                 name = "Ultimate",
                 description = "For Larger Teams with More Requirements",
-                priceId = config.hostedUltimatePriceId,
+                productId = config.hostedUltimate.id,
+                defaultAmount = data.getValue(config.hostedUltimate.id).getValue(defaultCurrencyCode),
                 featuresHeading = "Everything in Standard, plus:",
                 features = listOf(
                     "Priority Support"
@@ -147,7 +122,8 @@ fun FlowContent.pricingSection(
             price(
                 name = "Free",
                 description = "No Credit Card Required",
-                priceId = null,
+                productId = null,
+                defaultAmount = "Free",
                 featuresHeading = "Includes:",
                 features = listOf(
                     "4 Feature Flags",
@@ -161,7 +137,8 @@ fun FlowContent.pricingSection(
             price(
                 name = "Standard",
                 description = "Unlock Unlimited Access",
-                priceId = config.cloudStandardPriceId,
+                productId = config.cloudStandard.id,
+                defaultAmount = data.getValue(config.cloudStandard.id).getValue(defaultCurrencyCode),
                 recommended = true,
                 featuresHeading = "Everything in Free, plus:",
                 features = listOf(
@@ -174,7 +151,8 @@ fun FlowContent.pricingSection(
             price(
                 name = "Ultimate",
                 description = "For Larger Teams with More Requirements",
-                priceId = config.cloudUltimatePriceId,
+                productId = config.cloudUltimate.id,
+                defaultAmount = data.getValue(config.cloudUltimate.id).getValue(defaultCurrencyCode),
                 featuresHeading = "Everything in Standard, plus:",
                 features = listOf(
                     "365 Day Audit Log Retention",
@@ -184,7 +162,7 @@ fun FlowContent.pricingSection(
         }
     }
 
-    div("row mt-2") {
+    div("row mt-3") {
         p {
             +"* Seats, environments, evaluations, and subjects are always unlimited"
         }
@@ -194,7 +172,8 @@ fun FlowContent.pricingSection(
 private fun FlowContent.price(
     name: String,
     description: String,
-    priceId: String?,
+    productId: ProductId?,
+    defaultAmount: String,
     featuresHeading: String,
     features: List<String>,
     recommended: Boolean = false
@@ -213,25 +192,15 @@ private fun FlowContent.price(
             }
             div("price") {
                 span("amount") {
-                    sup {
-                        xText = "getCurrencySymbol()"
+                    if (productId != null) {
+                        xText = "data['$productId']?.[currencyCode] ?? 'Error'"
                     }
-                    if (priceId != null) {
-                        xIf("prices['$priceId']") {
-                            span {
-                                xText = "formatPrice('$priceId')"
-                            }
-                        } orElse {
-                            span("placeholder-wave") {
-                                span("placeholder col-4")
-                            }
-                        }
-                    } else {
-                        span { +"0" }
-                    }
+                    +defaultAmount
                 }
-                span("billing") {
-                    +"per month"
+                if (productId != null) {
+                    span("billing") {
+                        +"per month"
+                    }
                 }
             }
             p("price-desc") { +description }

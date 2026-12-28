@@ -76,7 +76,7 @@ We use third-party providers to operate the service:
 Our application infrastructure and primary database are hosted in AWS's Canadian region (ca-central-1).
 Content delivery is provided through CloudFront, which operates globally, including in the United States and Europe.
 
-Paddle independently collects and processes billing contact information, IP address, payment methods,
+Paddle independently collects and processes billing contact information, payment methods,
 and other information necessary to process payments.
 We receive subscription and transaction details,
 but retain only the identifiers necessary to associate subscriptions with service entitlements.

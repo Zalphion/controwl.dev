@@ -3,7 +3,6 @@ import com.zalphion.controwl.loadSvg
 import com.zalphion.controwl.saveSvg
 import com.zalphion.controwl.stripMetadata
 import io.freefair.gradle.plugins.sass.SassCompile
-import java.awt.Color
 import java.io.File
 import kotlin.apply
 
@@ -21,6 +20,7 @@ dependencies {
     implementation(libs.kotlinx.html)
     implementation(libs.commonmark)
     implementation(libs.argo)
+    implementation(libs.http4k.format.moshi)
 
     runtimeOnly(libs.webjars.alpinejs)
     runtimeOnly(libs.webjars.bootstrap)
