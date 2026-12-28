@@ -3,10 +3,19 @@
 
 @use './variables';
 
+@use './components/buttons';
+@use './components/capability-card';
+@use './components/price-card';
+@use './components/status-tile';
+@use './components/price-toggle';
+@use './components/tab-pane';
+@use './components/faq';
+@use './components/hero';
+
 @use './layouts/general';
 @use './layouts/header';
 @use './layouts/navmenu';
 @use './layouts/footer';
 @use './layouts/page-titles';
+
 @use './sections';
-@use './components';

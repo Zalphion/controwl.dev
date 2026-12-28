@@ -75,18 +75,16 @@
         background: color-mix(in srgb, var(--surface-color), var(--default-color) 3%);
     }
 
-    &.active {
-        background-color: var(--accent-color);
-        color: var(--contrast-color);
+    &.current {
+        border-color: var(--accent-color);
+        background: color-mix(in srgb, var(--accent-color), transparent 95%);
 
         i {
             color: var(--accent-color);
         }
 
-        .link-text {
-            .link-title {
-                color: var(--accent-color);
-            }
+        .link-text .link-title {
+            color: var(--accent-color);
         }
     }
 }

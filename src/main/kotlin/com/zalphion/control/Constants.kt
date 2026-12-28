@@ -4,6 +4,7 @@ import argo.jdom.JsonNode
 import com.zalphion.control.model.Background
 import com.zalphion.control.model.BadgeData
 import argo.jdom.JsonNodeFactories.*
+import java.net.URI
 import argo.jdom.JsonNodeFactories.`object` as obj
 
 const val APP_NAME = "Controwl"
@@ -13,6 +14,12 @@ const val DESCRIPTION = "$APP_NAME is a Feature Flags developer tool, helping de
     "feature rollout, for safer and more targeted releases. Available with a generous free tier in the cloud, or self-hosted."
 
 const val APP_URI = "https://app.controwl.dev"
+
+const val ICON_URI = "/static/img/icon-controwl.svg"
+
+private val URI_REPO_SERVER: URI = URI.create("https://github.com/Zalphion/Controwl-Server")
+fun serverIssueUri(number: Int) = URI_REPO_SERVER.resolve("issues/$number").toString()
+fun serverViewUri(viewId: String) = URI_REPO_SERVER.resolve("issues/views/$viewId").toString()
 
 val KEYWORDS = listOf(
     "feature flags",

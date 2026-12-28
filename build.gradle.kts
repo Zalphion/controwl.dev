@@ -1,5 +1,11 @@
 import com.sass_lang.embedded_protocol.OutputStyle
+import com.zalphion.controwl.loadSvg
+import com.zalphion.controwl.saveSvg
+import com.zalphion.controwl.stripMetadata
 import io.freefair.gradle.plugins.sass.SassCompile
+import java.awt.Color
+import java.io.File
+import kotlin.apply
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -23,30 +29,16 @@ dependencies {
 
 val siteDir = layout.buildDirectory.dir("site")
 
-abstract class GenerateHtmlTask : JavaExec() {
-    @get:Input
-    @get:Option(option = "environment", description = "Configures the Paddle billing environment (e.g. sandbox, live)")
-    abstract val paddleEnvironment: Property<String>
-
-    @get:OutputDirectory
-    abstract val siteDirectory: DirectoryProperty
-
-    init {
-        paddleEnvironment.convention("sandbox")
-        argumentProviders.add(CommandLineArgumentProvider {
-            listOf(paddleEnvironment.get(), siteDirectory.get().asFile.absolutePath)
-        })
-    }
-}
-
-val html = tasks.register<GenerateHtmlTask>("html") {
+val html = tasks.register<JavaExec>("html") {
     group = "site"
     description = "Generate index.html in site dir"
 
-    siteDirectory.set(siteDir)
-
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass.set("com.zalphion.control.MainKt")
+
+    argumentProviders.add(CommandLineArgumentProvider {
+        listOf(siteDir.get().asFile.absolutePath)
+    })
 
     inputs.files(sourceSets.main.get().allSource)
     outputs.dir(siteDir)
@@ -70,6 +62,23 @@ val scss = tasks.register<SassCompile>("scss") {
     outputStyle = OutputStyle.COMPRESSED
 }
 
+val generateControwlIcons = tasks.register<DefaultTask>("generateControwlIcons") {
+    group = "site"
+    description = "Strip editor metadata and generate the Controwl icon variants"
+
+    val sourceFile = layout.projectDirectory.file("src/main/templates/icon-controwl.svg")
+    val outputFile = layout.buildDirectory.file("generated/icons/icon-controwl.svg")
+
+    inputs.file(sourceFile)
+    outputs.file(outputFile)
+
+    doLast {
+        sourceFile.asFile.loadSvg()
+            .apply { documentElement.stripMetadata() }
+            .saveSvg(outputFile.get().asFile)
+    }
+}
+
 val webjarRules = listOf(
     WebjarRule(artifactName = "alpinejs", sourceSubDir = "dist"),
     WebjarRule(artifactName = "bootstrap", sourceSubDir = "dist"),
@@ -85,6 +94,9 @@ val static = tasks.register<Sync>("static") {
         into("css")
     }
     from("src/main/img") {
+        into("img")
+    }
+    from(generateControwlIcons) {
         into("img")
     }
     from("src/main/js") {

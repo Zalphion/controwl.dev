@@ -117,7 +117,7 @@ fun FlowContent.pricingSection(
                     "Unlimited Environments",
                     "Unlimited Audit Log Retention",
                     "Unlimited Seats",
-                    "Best-Effort Support"
+                    "Community Support"
                 )
             )
             price(
@@ -155,7 +155,7 @@ fun FlowContent.pricingSection(
                     "Unlimited Environments",
                     "7 Day Audit Log Retention",
                     "Unlimited Seats",
-                    "Best-Effort Support"
+                    "Community Support"
                 )
             )
             price(
@@ -181,6 +181,12 @@ fun FlowContent.pricingSection(
                     "Priority Support"
                 )
             )
+        }
+    }
+
+    div("row mt-2") {
+        p {
+            +"* Seats, environments, evaluations, and subjects are always unlimited"
         }
     }
 }

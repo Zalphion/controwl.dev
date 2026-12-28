@@ -1,5 +1,6 @@
 package com.zalphion.control.templates
 
+import com.zalphion.control.lib.alpineClasses
 import com.zalphion.control.model.BadgeData
 import kotlinx.html.*
 
@@ -8,8 +9,12 @@ fun FlowContent.navLink(
     subtitle: String? = null,
     iconClass: String? = null,
     badge: BadgeData? = null,
+    selectedExpression: String? = null,
     attrs: DIV.() -> Unit = {}
 ) = div("nav-link") {
+    if (selectedExpression != null) {
+        alpineClasses("current" to selectedExpression)
+    }
     attrs()
 
     if (iconClass != null) {

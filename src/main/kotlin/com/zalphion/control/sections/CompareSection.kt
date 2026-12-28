@@ -2,6 +2,7 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
+import com.zalphion.control.ICON_URI
 import com.zalphion.control.templates.capabilityCard
 import kotlinx.html.*
 
@@ -19,13 +20,6 @@ fun FlowContent.compareSection() {
                 pricing = "Mostly flat and very affordable.  Watch out for usage and application limits",
                 selfHosted = "Available for the enterprise plan only",
                 sdks = "Rich, but many framework-specific duplicates",
-                action = {
-                    a(classes = "btn-secondary") {
-                        target = "_blank"
-                        href = "https://configcat.com"
-                        +"Compare Further"
-                    }
-                }
             ) {
                 +"Highly affordable, with ergonomic targeting rules, and thoughtfully curated capabilities.  Flag and property organization seems uncomfortable and unintuitive."
             }
@@ -42,13 +36,6 @@ fun FlowContent.compareSection() {
                 pricing = "Cheap to get started, but scales heavily with instances and end-users",
                 selfHosted = "Not available.  Proxy Only.",
                 sdks = "Extensive Catalog",
-                action = {
-                    a(classes = "btn-secondary") {
-                        target = "_blank"
-                        href = "https://launchdarkly.com"
-                        +"Compare Further"
-                    }
-                }
             ) {
                 +"Supports instantaneous updates, with a feature set unparallelled in scope.  Watch out for the steep price curve."
             }
@@ -67,13 +54,6 @@ fun FlowContent.compareSection() {
                 pricing = "Pay per seat.  Can get expensive for wide teams and encourages account sharing",
                 selfHosted = "Available at any tier, potentially barring seat minimums",
                 sdks = "Most platforms",
-                action = {
-                    a(classes = "btn-secondary") {
-                        target = "_blank"
-                        href = "https://www.getunleash.io"
-                        +"Compare Further"
-                    }
-                }
             ) {
                 +"Great for self-hosting, and the cloud version supports a local proxy to mitigate availability concerns.  Variants feel very tacked on and difficult to use."
             }
@@ -82,8 +62,7 @@ fun FlowContent.compareSection() {
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img {
-                            src = "/static/img/icon-controwl-light.svg"
+                        img(src = ICON_URI) {
                             height = "32px"
                         }
                         h3("mb-0") {
@@ -94,7 +73,7 @@ fun FlowContent.compareSection() {
                 freePlan = "Limited flags, but no classification limits that might block testing",
                 pricing = "Completely flat and affordable pricing",
                 selfHosted = "Available at any tier, plus unlimited audit log retention",
-                sdks = "Major modern platforms",
+                sdks = "Major Server-side platforms",
                 action = {
                     a(classes = "btn-primary") {
                         target = "_blank"

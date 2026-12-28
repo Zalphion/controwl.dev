@@ -5,6 +5,7 @@ import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
 import com.zalphion.control.CORPORATION_NAME
 import com.zalphion.control.DESCRIPTION
+import com.zalphion.control.ICON_URI
 import com.zalphion.control.KEYWORDS
 import com.zalphion.control.STRUCTURED_DATA
 import com.zalphion.control.lib.property
@@ -27,9 +28,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
             div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                 a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                     href = "index.html"
-                    img {
-                        src = "/static/img/icon-controwl-light.svg"
-                    }
+                    img(src = ICON_URI)
                     h1("sitename") {
                         +APP_NAME
                     }
@@ -94,14 +93,17 @@ private fun HEAD.boilerPlate(title: String) {
     meta(name = "viewport") {
         content = "width=device-width, initial-scale=1.0"
     }
+    link(rel = "icon") {
+        href = ICON_URI
+    }
 
+    // SEO meta
     meta(name = "description") {
         content = DESCRIPTION
     }
     meta(name = "keywords") {
         content = KEYWORDS.joinToString(",")
     }
-
     meta {
         property = "og:title"
         content = title
@@ -110,26 +112,14 @@ private fun HEAD.boilerPlate(title: String) {
         property = "og:description"
         content = DESCRIPTION
     }
-
     meta {
         property = "og:type"
         content = "website"
     }
-
     script(type = "application/ld+json") {
         unsafe {
             +JsonGenerator().generate(STRUCTURED_DATA)
         }
-    }
-
-    // Favicon
-    link {
-        href = "/static/img/icon-controwl-auto.svg"
-        rel = "icon"
-    }
-    link {
-        href = "/static/img/icon-controwl-auto.svg"
-        rel = "apple-touch-icon"
     }
 
     // Fonts

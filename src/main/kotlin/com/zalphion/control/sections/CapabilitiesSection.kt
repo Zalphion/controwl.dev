@@ -1,152 +1,68 @@
 package com.zalphion.control.sections
 
-import com.zalphion.control.lib.HtmlAriaRole
-import com.zalphion.control.lib.alpineOnClick
-import com.zalphion.control.lib.ariaRole
-import com.zalphion.control.lib.xData
-import com.zalphion.control.templates.buildButton
-import com.zalphion.control.templates.panelCard
 import com.zalphion.control.templates.listBuilder
-import com.zalphion.control.templates.navLink
+import com.zalphion.control.templates.tabPane
 import kotlinx.html.*
 
-fun FlowContent.capabilitiesSection() = div("row g-4") {
-    xData = "{ selected: 'flags' }"
-
-    div("col-lg-3") {
-        div("sidebar-nav") {
-            ul("nav nav-pills flex-column") {
-                ariaRole = HtmlAriaRole.TabList
-
-                li("nav-item") {
-                    ariaRole = HtmlAriaRole.Presentation
-                    navLink(
-                        title = "Feature Flags",
-                        subtitle = "with Advanced Targeting Rules",
-                        iconClass = "bi bi-flag"
-                    ) {
-                        alpineOnClick("selected = 'flags'")
-                    }
-                }
-                li("nav-item") {
-                    ariaRole = HtmlAriaRole.Presentation
-                    navLink(
-                        title = "Application Properties",
-                        subtitle = "Remote Config for your Apps",
-                        iconClass = "bi bi-wrench"
-                    ) {
-                        alpineOnClick("selected = 'properties'")
-                    }
-                }
-                li("nav-item") {
-                    ariaRole = HtmlAriaRole.Presentation
-                    navLink(
-                        title = "Self-Hosting",
-                        subtitle = "Take Full Control",
-                        iconClass = "bi bi-server"
-                    ) {
-                        alpineOnClick("selected = 'hosted'")
-                    }
-                }
-                li("nav-item") {
-                    ariaRole = HtmlAriaRole.Presentation
-                    navLink(
-                        title = "Free Tier",
-                        subtitle = "Evaluate all features with no time limit",
-                        iconClass = "bi bi-gift"
-                    ) {
-                        alpineOnClick("selected = 'free'")
-                    }
-                }
-                li("nav-item") {
-                    ariaRole = HtmlAriaRole.Presentation
-                    navLink(
-                        title = "Planned Features",
-                        subtitle = "Help us Prioritize",
-                        iconClass = "bi bi-lightbulb"
-                    ) {
-                        alpineOnClick("selected = 'planned'")
-                    }
-                }
-            }
+fun FlowContent.capabilitiesSection() = tabPane {
+    tab(
+        id = "flags",
+        title = "Feature Flags",
+        subtitle = "with Advanced Targeting Rules",
+        iconClass = "bi bi-flag",
+    ) {
+        p {
+            +"Make releases safer and faster.  Control who gets new features, and when."
+        }
+        listBuilder {
+            item("Variant-Based: Multi-value flags are much more flexible than on/off toggles")
+            item("Subject Attributes: Incorporate structured data into targeting rules")
+            item("Audiences: Reusable targeting rules for common segments")
         }
     }
 
-    div("col-lg-9") {
-        div("tab-content") {
-            panelCard("Feature Flags") {
-                showExpression("selected === 'flags'")
-                body {
-                    p {
-                        +"Make releases safer and faster.  Control who gets new features, and when."
-                    }
-                    listBuilder {
-                        item("Variant-Based")
-                        item("Audiences")
-                        item("Overrides")
-                    }
-                }
-            }
-            panelCard("Application Properties") {
-                showExpression("selected === 'properties'")
-                body {
-                    p {
-                        +"Subscribe your application to config changes.  Make updates quickly and without interruption"
-                    }
-                    listBuilder {
-                        item("Define a schema per application, with values per environment")
-                        item("Fully Typed")
-                        item("Version history with rollback")
-                    }
-                }
-            }
-            panelCard("Self-Hosting") {
-                showExpression("selected === 'hosted'")
-                body {
-                    p {
-                        +"Take full control of access and availability for your server.  Available for all tiers."
-                    }
-                    listBuilder {
-                        item("Multiple Teams per server")
-                        item("Single Docker image")
-                        item("Log in with Google, Microsoft, GitHub, or GitLab")
-                        item("Optional SMTP Integration")
-                        item("Use Postgres or SQLite")
-                    }
-                }
-            }
-            panelCard("Free Tier") {
-                showExpression("selected === 'free'")
-                body {
-                    p {
-                        +"Evaluate all features with no time limit."
-                    }
-                    listBuilder {
-                        item("Limited to 4 flags and 2 properties")
-                        item("No environment nor application limit")
-                        item("No SDK limit")
-                    }
-                }
-            }
-            panelCard("Planned Features") {
-                showExpression("selected === 'planned'")
-                badge {
-                    buildButton(
-                        text = "Feature Requests",
-                        target = "_blank",
-                        uri = "https://github.com/Zalphion/Controwl-Server/issues/views/MDQ6VmlldzM5MjYw",
-                        iconClass = "bi bi-github"
-                    )
-                }
-                body {
-                    listBuilder {
-                        item("Public API & CLI")
-                        item("SSO (Open ID Connect)")
-                        item("Client-Side Flags")
-                        item("And more...")
-                    }
-                }
-            }
+    tab(
+        id = "properties",
+        title = "Properties",
+        subtitle = "Remote Config for your Apps",
+        iconClass = "bi bi-wrench"
+    ) {
+        p {
+            +"Subscribe your application to config changes.  No new deployment required."
+        }
+        listBuilder {
+            item("Typed properties ensure values are correct")
+            item("Version history and rollbacks")
+        }
+    }
+    tab(
+        id = "self-hosting",
+        title = "Self-Hosting",
+        subtitle = "Take Full Control of your Server",
+        iconClass = "bi bi-server"
+    ) {
+        p {
+            +"Take full control of access and availability for your server.  Available to all tiers."
+        }
+        listBuilder {
+            item("Supports multiple Teams per server; just like on cloud")
+            item("Log in with SSO")
+            item("Single, lightweight, distroless Docker image")
+        }
+    }
+    tab(
+        id = "free",
+        title = "Free Tier",
+        subtitle = "Evaluate all features with no time limit",
+        iconClass = "bi bi-gift"
+    ) {
+        p {
+            +"Evaluate all features with no time limit."
+        }
+        listBuilder {
+            item("Limited to 4 flags and 2 properties")
+            item("No environment nor application limit")
+            item("No SDK limit")
         }
     }
 }

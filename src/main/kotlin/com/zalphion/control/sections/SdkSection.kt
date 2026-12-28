@@ -2,6 +2,7 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.Availability
 import com.zalphion.control.lib.cssStyle
+import com.zalphion.control.serverIssueUri
 import com.zalphion.control.templates.statusTile
 import kotlinx.html.*
 
@@ -42,7 +43,7 @@ fun FlowContent.sdkSection() {
             iconUrl = "/static/img/icon-ts.svg",
             badge = Availability.Planned.asBadge()
         )
-        a(href = "https://github.com/Zalphion/Controwl-Server/issues/12") {
+        a(href = serverIssueUri(12)) {
             target = "_blank"
             statusTile(
                 title = "Rust",
@@ -50,7 +51,7 @@ fun FlowContent.sdkSection() {
                 badge = Availability.Vote.asBadge()
             )
         }
-        a(href = "https://github.com/Zalphion/Controwl-Server/issues/14") {
+        a(href = serverIssueUri(14)) {
             target = "_blank"
             statusTile(
                 title = "F# (.NET)",
@@ -58,7 +59,7 @@ fun FlowContent.sdkSection() {
                 badge = Availability.Vote.asBadge()
             )
         }
-        a(href = "https://github.com/Zalphion/Controwl-Server/issues/13") {
+        a(href = serverIssueUri(13)) {
             target = "_blank"
             statusTile(
                 title = "Dart",

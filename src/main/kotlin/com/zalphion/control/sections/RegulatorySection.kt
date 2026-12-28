@@ -4,6 +4,7 @@ import com.zalphion.control.lib.HtmlAriaRole
 import com.zalphion.control.lib.alpineOnClick
 import com.zalphion.control.lib.ariaRole
 import com.zalphion.control.lib.xData
+import com.zalphion.control.serverIssueUri
 import com.zalphion.control.templates.buildButton
 import com.zalphion.control.templates.panelCard
 import com.zalphion.control.templates.listBuilder
@@ -22,7 +23,7 @@ fun FlowContent.regulatorySection() = div("row g-4") {
                     ariaRole = HtmlAriaRole.Presentation
                     navLink(
                         title = "AI Policy",
-                        iconClass = "bi bi-emoji-dizzy"
+                        iconClass = "bi bi-cpu"
                     ) {
                         alpineOnClick("selected = 'noslop'")
                     }
@@ -68,23 +69,20 @@ fun FlowContent.regulatorySection() = div("row g-4") {
                 }
                 body {
                     p {
-                        +"""Zalphion was founded partly in response to the industry-wide collapse of the Software Engineering Profession.
-We believe the rush to replace skilled professionals will eventually doom products to collapse under their own technical debt; with
-no senior engineers left to fix them, and no junior engineers ready to replace those who were discarded.
-At Zalphion, we don't tolerate any vibe coding nor Agenetic Systems.
-Instead, we make limited use of LLM chats to amplify our understanding rather than replace it."""
+                        +"""Zalphion was founded partly in response to the collapse of the Software Engineering Profession.
+We don't tolerate any vibe coding nor Agenetic Systems.  Instead, we make limited use of AI to amplify our understanding rather than attempt to supplant it."""
                     }
 
-                    strong { +"For Example:" }
+                    strong { +"We'll ask:" }
                     listBuilder("bi bi-check2 text-success") {
                         item("Do you see any race conditions in this caching filter?")
                         item("I'm having trouble getting these elements to vertically align.  What am I doing wrong?")
-                        item("KSUIDs are starting to lead to case-sensitivity issues.  Is there an alterative format that retains time ordering")
+                        item("KSUIDs are starting to lead to case-sensitivity issues.  Is there an alterative format that retains time ordering?")
                     }
 
                     strong("mt-4") { +"But Not:" }
                     listBuilder("bi bi-x text-danger") {
-                        item("You are a Staff Engineer at a Fortune 500 Company.  Build an SDK endpoint to return pre-processed flag specifications")
+                        item("You are a Staff Engineer at a Fortune 500 Company.  Add an SDK endpoint to return pre-processed flag specifications")
                         item("Build a page to configure the targeting rules for a flag.  Make no mistakes.")
                         item("Write the unit tests and fix any bugs that appear.  Catch all corner-cases.")
                     }
@@ -111,10 +109,7 @@ Instead, we make limited use of LLM chats to amplify our understanding rather th
                                     span("me-1") { // text needs a span or else it's an anonymous flex item
                                         +"Currently provided \"as-is\".  Vote for and comment on the "
                                     }
-                                    a(
-                                        href = "https://github.com/Zalphion/Controwl-Server/issues/16",
-                                        classes = "text-nowrap"
-                                    ) {
+                                    a(href = serverIssueUri(16), classes = "text-nowrap") {
                                         target = "_blank"
                                         i("bi bi-github me-1")
                                         +"SLA Feature Request"
