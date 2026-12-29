@@ -2,7 +2,7 @@
 
 **Effective date:** 2026-12-10
 
-These Terms of Service ("Terms") govern your use of Controwl (the "Service"), operated by Zalphion Ssystems Inc. ("we", "us", or "our").
+These Terms of Service ("Terms") govern your use of Controwl (the "Service"), operated by Zalphion Systems Inc. ("we", "us", or "our").
 
 By creating an account or using the Service, you agree to these Terms. If you do not agree, you must not use the Service.
 
@@ -214,7 +214,7 @@ even if we have been advised of the possibility of such damages.
 To the maximum extent permitted by applicable law, our total aggregate liability arising out of or relating to the
 Service or these Terms will not exceed the greater of:
 
-- CAD €100; or
+- EUR €100; or
 - The total fees paid by you for the Service during the 12 months preceding the event giving rise to the claim.
 
 Nothing in these Terms excludes or limits liability that cannot legally be excluded or limited under applicable law.
@@ -265,7 +265,7 @@ including its infrastructure, data, backups, and availability.
 Customer data processed by the self-hosted edition remains within your infrastructure.
 You retain ownership and control of that data and are responsible for its handling and compliance with applicable laws.
 
-### 17.2 Cloud Registration and Entitlements**
+### 17.2 Cloud Registration and Entitlements
 
 Each self-hosted team may be registered with a corresponding team in our hosted Service (a "cloud team").
 The cloud team manages the subscription entitlements for the registered self-hosted team.

@@ -18,11 +18,12 @@
       margin-right: 8px;
     }
 
-    h1 {
+    .sitename {
       font-size: 22px;
       margin: 0;
       font-weight: 600;
       color: var(--heading-color);
+      font-family: var(--heading-font);
     }
   }
 

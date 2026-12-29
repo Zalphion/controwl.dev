@@ -9,7 +9,6 @@ import kotlinx.html.OPTION
 import kotlinx.html.TR
 import kotlinx.html.TagConsumer
 import kotlinx.html.attributesMapOf
-import kotlinx.html.p
 import kotlinx.html.visit
 import kotlin.collections.joinToString
 import kotlin.collections.set
@@ -22,7 +21,10 @@ var HTMLTag.xModel by stringAttribute("x-model")
 var HTMLTag.xData by stringAttribute("x-data")
 var HTMLTag.xText by stringAttribute("x-text")
 var HTMLTag.xShow by stringAttribute("x-show")
-var HTMLTag.xInit by stringAttribute("x-init")
+
+fun HTMLTag.xCloak() {
+    attributes["x-cloak"] = ""
+}
 
 class TEMPLATE(
     initialAttributes : Map<String, String>,
@@ -83,14 +85,6 @@ fun HTMLTag.xIfTag(ifExpression: String, block: TEMPLATE.() -> Unit): AlpineIfTa
         block(this)
     }
     return AlpineIfTagBuilder(ifExpression, this)
-}
-
-fun FlowContent.alpineDebugXData(debug: Boolean = true) {
-    if (debug) {
-        p {
-            xText = $$"JSON.stringify($data, null, 2)"
-        }
-    }
 }
 
 fun HTMLTag.alpineClasses(vararg entries: Pair<String, String>) {

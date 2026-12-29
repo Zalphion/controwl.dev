@@ -18,6 +18,7 @@ These are injected by Gradle into the distribution package at build time.
 ## TODO
 
 - Compile bootstrap with custom theme (eliminate remainder of landia styles)
+- replace remainder of document js with alpine
 - Showcase Video
 
 ## Licence

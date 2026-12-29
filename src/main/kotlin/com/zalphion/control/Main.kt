@@ -5,12 +5,17 @@ import com.zalphion.control.paddle.PaddleConfig
 import com.zalphion.control.paddle.PaddleProduct
 import com.zalphion.control.paddle.PriceId
 import com.zalphion.control.paddle.PricePreviewData
+import com.zalphion.control.pages.privacyPage
+import com.zalphion.control.pages.termsPage
+import com.zalphion.control.pages.PlainPage
+import com.zalphion.control.pages.mainPage
 import org.http4k.core.Uri
 import java.io.File
 
-private const val DOCTYPE = "<!DOCTYPE html>"
-
 fun main(args: Array<String>) {
+    val siteDir = File(args.first())
+    val siteUri = Uri.of(args.drop(1).first())
+
     val paddleConfig = PaddleConfig(
         cloudStandard = PaddleProduct(
             id = "pro_01kbnx0kg55nnx7bgss864q5bn",
@@ -61,9 +66,32 @@ fun main(args: Array<String>) {
         addAll(paddleClient.previewPrices("USD", get {it.usd}))
     }
 
-    File(args.first()).also { siteDir ->
-        siteDir.resolve("index.html").writeText("$DOCTYPE\n${mainPage(paddleConfig, prices)}")
-        siteDir.resolve("terms.html").writeText("$DOCTYPE\n${termsPage()}")
-        siteDir.resolve("privacy.html").writeText("$DOCTYPE\n${privacyPage()}")
+    val siteMapPath = "sitemap.xml"
+
+    val pages = listOf(
+        mainPage(paddleConfig, prices),
+        termsPage(),
+        privacyPage(),
+        PlainPage("robots.txt", renderPage = {
+            """User-agent: *
+Allow: /
+
+Sitemap: ${siteUri.path(siteMapPath)}
+"""
+        })
+    )
+
+    val siteMap = PlainPage(siteMapPath, renderPage = {
+        val urls = pages.map { "<url><loc>${siteUri.path(it.path)}</loc></url>" }
+
+        """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.joinToString("\n")}
+</urlset>
+"""
+        })
+
+    for (page in pages + siteMap) {
+        siteDir.resolve(page.path.trimStart('/')).writeText(page.render(siteUri))
     }
 }

@@ -1,7 +1,7 @@
 package com.zalphion.control.sections
 
-import com.zalphion.control.Availability
 import com.zalphion.control.lib.cssStyle
+import com.zalphion.control.model.Availability
 import com.zalphion.control.serverIssueUri
 import com.zalphion.control.templates.statusTile
 import kotlinx.html.*

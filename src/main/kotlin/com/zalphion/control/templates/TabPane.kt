@@ -4,12 +4,12 @@ import com.zalphion.control.lib.HtmlAriaRole
 import com.zalphion.control.lib.alpineClasses
 import com.zalphion.control.lib.alpineOnClick
 import com.zalphion.control.lib.ariaRole
+import com.zalphion.control.lib.xCloak
 import com.zalphion.control.lib.xData
 import kotlinx.html.DIV
 import kotlinx.html.FlowContent
 import kotlinx.html.HtmlTagMarker
 import kotlinx.html.SPAN
-import kotlinx.html.classes
 import kotlinx.html.div
 import kotlinx.html.li
 import kotlinx.html.ul
@@ -48,8 +48,9 @@ class TabData(
 
 fun FlowContent.tabPane(block: TabPaneBuilder.() -> Unit) = div("row g-4") {
     val builder = TabPaneBuilder().apply(block)
+    val defaultTabId = builder.tabs.first().id
 
-    xData = "{ selected: '${builder.tabs.first().id}' }"
+    xData = "{ selected: '$defaultTabId' }"
 
     div("col-lg-3") {
         div("sidebar-nav") {
@@ -79,6 +80,9 @@ fun FlowContent.tabPane(block: TabPaneBuilder.() -> Unit) = div("row g-4") {
             for (tab in builder.tabs) {
                 panelCard(tab.title) {
                     showExpression("selected === '${tab.id}'")
+                    if (tab.id != defaultTabId) {
+                        card { xCloak() } // prevent visual jump on page load for non-default panel
+                    }
                     if (tab.badge != null) {
                         badge(tab.badge)
                     }

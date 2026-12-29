@@ -28,3 +28,7 @@ h6 {
   color: var(--heading-color);
   font-family: var(--heading-font);
 }
+
+[x-cloak] {
+  display: none !important;
+}

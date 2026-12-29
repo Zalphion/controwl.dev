@@ -11,7 +11,7 @@ We collect the following categories of information:
 
 ### 1.1 Account information
 
-When you sign in through an identity provider, we receive and retain your display name. email address, and profile picture.
+When you sign in through an identity provider, we receive and retain your display name, email address, and profile picture.
 We use this information exclusively for essential account and service functionality.
 
 ### 1.2 Customer data

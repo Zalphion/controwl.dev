@@ -24,14 +24,14 @@ fun FlowContent.regulatorySection() = div("row g-4") {
         ) {
             p {
                 +"""Zalphion was founded partly in response to the collapse of the Software Engineering Profession.
-We don't tolerate any vibe coding nor Agenetic Systems.  Instead, we make limited use of AI to amplify our understanding rather than attempt to supplant it."""
+We don't tolerate any vibe coding or Agentic Systems.  Instead, we make limited use of AI to amplify our understanding rather than attempt to supplant it."""
             }
 
             strong { +"We'll ask:" }
             listBuilder("bi bi-check2 text-success") {
                 item("Do you see any race conditions in this caching filter?")
                 item("I'm having trouble getting these elements to vertically align.  What am I doing wrong?")
-                item("KSUIDs are starting to lead to case-sensitivity issues.  Is there an alterative format that retains time ordering?")
+                item("KSUIDs are starting to lead to case-sensitivity issues.  Is there an alternative format that retains time ordering?")
             }
 
             strong("mt-4") { +"But Not:" }
@@ -71,7 +71,7 @@ We don't tolerate any vibe coding nor Agenetic Systems.  Instead, we make limite
                 }
                 item("You retain full ownership of the data you submit")
                 item("Paid Self-Hosted entitlements require online activation and renewal")
-                item("Each SDK takes great care to insolate your application from faults")
+                item("Each SDK takes great care to insulate your application from faults")
                 item("Cancel at any time")
             }
         }

@@ -18,8 +18,8 @@ repositories {
 dependencies {
     implementation(libs.kotlinx.html)
     implementation(libs.commonmark)
-    implementation(libs.argo)
     implementation(libs.http4k.format.moshi)
+    implementation(libs.http4k.format.jackson.xml)
 
     runtimeOnly(libs.webjars.alpinejs)
     runtimeOnly(libs.webjars.bootstrap)
@@ -36,7 +36,10 @@ val html = tasks.register<JavaExec>("html") {
     mainClass.set("com.zalphion.control.MainKt")
 
     argumentProviders.add(CommandLineArgumentProvider {
-        listOf(siteDir.get().asFile.absolutePath)
+        listOf(
+            siteDir.get().asFile.absolutePath,
+            "https://www.controwl.dev"
+        )
     })
 
     inputs.files(sourceSets.main.get().allSource)

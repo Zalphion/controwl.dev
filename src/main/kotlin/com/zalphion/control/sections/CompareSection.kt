@@ -16,6 +16,9 @@ fun FlowContent.compareSection() {
                         height = "32px"
                         alt = "ConfigCat"
                     }
+                    h3("visually-hidden") {
+                        +"ConfigCat"
+                    }
                 },
                 freePlan = "Generous, but subject to a 2 environment limit",
                 pricing = "Mostly flat and very affordable.  Watch out for usage and application limits",
@@ -32,13 +35,16 @@ fun FlowContent.compareSection() {
                         height = "32px"
                         alt = "LaunchDarkly"
                     }
+                    h3("visually-hidden") {
+                        +"LaunchDarkly"
+                    }
                 },
                 freePlan = "Hamstrung by the client limit; maximum 5 across all environments and developers",
                 pricing = "Cheap to get started, but scales heavily with instances and end-users",
                 selfHosted = "Not available.  Proxy Only.",
                 sdks = "Extensive Catalog",
             ) {
-                +"Supports instantaneous updates, with a feature set unparallelled in scope.  Watch out for the steep price curve."
+                +"Supports instantaneous updates, with a feature set unparalleled in scope.  Watch out for the steep price curve."
             }
         }
     }
@@ -50,6 +56,9 @@ fun FlowContent.compareSection() {
                         height = "32px"
                         alt = "Unleash"
                     }
+                    h3("visually-hidden") {
+                        +"Unleash"
+                    }
                 },
                 freePlan = "Great, unless you need more than a single application and 2 environments",
                 pricing = "Pay per seat.  Can get expensive for wide teams and encourages account sharing",
@@ -60,14 +69,14 @@ fun FlowContent.compareSection() {
             }
         }
         div("col-lg-6 compare-featured") {
-            img(src = MASCOT_URI, classes = "compare-mascot d-none d-md-block") {
+            img(src = MASCOT_URI.toString(), classes = "compare-mascot d-none d-md-block") {
                 attributes["aria-hidden"] = "true"
                 alt = "mascot"
             }
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img(src = FAVICON_URI) {
+                        img(src = FAVICON_URI.toString()) {
                             height = "32px"
                             alt = "Favicon"
                         }

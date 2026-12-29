@@ -5,10 +5,11 @@ import com.zalphion.control.MASCOT_URI
 import com.zalphion.control.components.bsSelect
 import com.zalphion.control.lib.alpineClasses
 import com.zalphion.control.lib.ariaLabel
+import com.zalphion.control.lib.xCloak
 import com.zalphion.control.lib.xData
 import com.zalphion.control.paddle.PaddleConfig
-import com.zalphion.control.lib.xIf
 import com.zalphion.control.lib.xModel
+import com.zalphion.control.lib.xShow
 import com.zalphion.control.lib.xText
 import com.zalphion.control.paddle.CurrencyCode
 import com.zalphion.control.paddle.LineItemDto
@@ -68,97 +69,102 @@ fun FlowContent.pricingSection(
     }
 
     div("row text-center mt-3 mb-3") {
-        xIf(FLAG_HOSTED) {
-            p { +"Host on your own network. Take full control of access and availability." }
-        }.orElse {
-            p { +"Let us do the heavy lifting for you. Simple and efficient." }
+        p {
+            xShow = FLAG_HOSTED
+            xCloak()
+            +"Host on your own network. Take full control of access and availability."
+        }
+        p {
+            xShow = "!$FLAG_HOSTED"
+            +"Let us do the heavy lifting for you. Simple and efficient."
         }
     }
 
-    xIf(FLAG_HOSTED) {
-        div("row g-3 justify-content-center") {
-            price(
-                name = "Free",
-                description = "Yours to Keep Forever",
-                productId = null,
-                defaultAmount = "Free",
-                featuresHeading = "Includes:",
-                features = listOf(
-                    "4 Feature Flags",
-                    "2 Properties",
-                    "Unlimited Environments",
-                    "Unlimited Audit Log Retention",
-                    "Unlimited Seats",
-                    "Community Support"
-                )
+    div("row g-3 justify-content-center") {
+        xShow = FLAG_HOSTED
+        xCloak()
+        price(
+            name = "Free",
+            description = "Yours to Keep Forever",
+            productId = null,
+            defaultAmount = "Free",
+            featuresHeading = "Includes:",
+            features = listOf(
+                "4 Feature Flags",
+                "2 Properties",
+                "Unlimited Environments",
+                "Unlimited Audit Log Retention",
+                "Unlimited Seats",
+                "Community Support"
             )
-            price(
-                name = "Standard",
-                description = "Unlock Unlimited Access",
-                productId = config.hostedStandard.id,
-                defaultAmount = data.getValue(config.hostedStandard.id).getValue(defaultCurrencyCode),
-                recommended = true,
-                featuresHeading = "Everything in Free, plus:",
-                features = listOf(
-                    "Unlimited Feature Flags",
-                    "Unlimited Properties",
-                    "Standard Support"
-                )
+        )
+        price(
+            name = "Standard",
+            description = "Unlock Unlimited Access",
+            productId = config.hostedStandard.id,
+            defaultAmount = data.getValue(config.hostedStandard.id).getValue(defaultCurrencyCode),
+            recommended = true,
+            featuresHeading = "Everything in Free, plus:",
+            features = listOf(
+                "Unlimited Feature Flags",
+                "Unlimited Properties",
+                "Standard Support"
             )
-            price(
-                name = "Ultimate",
-                description = "For Larger Teams with More Requirements",
-                productId = config.hostedUltimate.id,
-                defaultAmount = data.getValue(config.hostedUltimate.id).getValue(defaultCurrencyCode),
-                featuresHeading = "Everything in Standard, plus:",
-                features = listOf(
-                    "Priority Support"
-                )
+        )
+        price(
+            name = "Ultimate",
+            description = "For Larger Teams with More Requirements",
+            productId = config.hostedUltimate.id,
+            defaultAmount = data.getValue(config.hostedUltimate.id).getValue(defaultCurrencyCode),
+            featuresHeading = "Everything in Standard, plus:",
+            features = listOf(
+                "Priority Support"
             )
-        }
-    }.orElse {
-        div("row g-3 justify-content-center") {
-            price(
-                name = "Free",
-                description = "No Credit Card Required",
-                productId = null,
-                defaultAmount = "Free",
-                featuresHeading = "Includes:",
-                features = listOf(
-                    "4 Feature Flags",
-                    "2 Properties",
-                    "Unlimited Environments",
-                    "7 Day Audit Log Retention",
-                    "Unlimited Seats",
-                    "Community Support"
-                )
+        )
+    }
+
+    div("row g-3 justify-content-center") {
+        xShow = "!$FLAG_HOSTED"
+        price(
+            name = "Free",
+            description = "No Credit Card Required",
+            productId = null,
+            defaultAmount = "Free",
+            featuresHeading = "Includes:",
+            features = listOf(
+                "4 Feature Flags",
+                "2 Properties",
+                "Unlimited Environments",
+                "7 Day Audit Log Retention",
+                "Unlimited Seats",
+                "Community Support"
             )
-            price(
-                name = "Standard",
-                description = "Unlock Unlimited Access",
-                productId = config.cloudStandard.id,
-                defaultAmount = data.getValue(config.cloudStandard.id).getValue(defaultCurrencyCode),
-                recommended = true,
-                featuresHeading = "Everything in Free, plus:",
-                features = listOf(
-                    "Unlimited Feature Flags",
-                    "Unlimited Properties",
-                    "30 Day Audit Log Retention",
-                    "Standard Support"
-                )
+        )
+        price(
+            name = "Standard",
+            description = "Unlock Unlimited Access",
+            productId = config.cloudStandard.id,
+            defaultAmount = data.getValue(config.cloudStandard.id).getValue(defaultCurrencyCode),
+            recommended = true,
+            featuresHeading = "Everything in Free, plus:",
+            features = listOf(
+                "Unlimited Feature Flags",
+                "Unlimited Properties",
+                "30 Day Audit Log Retention",
+                "Standard Support"
             )
-            price(
-                name = "Ultimate",
-                description = "For Larger Teams with More Requirements",
-                productId = config.cloudUltimate.id,
-                defaultAmount = data.getValue(config.cloudUltimate.id).getValue(defaultCurrencyCode),
-                featuresHeading = "Everything in Standard, plus:",
-                features = listOf(
-                    "365 Day Audit Log Retention",
-                    "Priority Support"
-                )
+        )
+        price(
+            name = "Ultimate",
+            description = "For Larger Teams with More Requirements",
+            productId = config.cloudUltimate.id,
+            defaultAmount = data.getValue(config.cloudUltimate.id).getValue(defaultCurrencyCode),
+            featuresHeading = "Everything in Standard, plus:",
+            features = listOf(
+                "365 Day Audit Log Retention",
+                "Priority Support"
             )
-        }
+        )
     }
 
     div("row mt-3") {
@@ -178,7 +184,7 @@ private fun FlowContent.price(
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
-        img(src = MASCOT_URI, classes = "price-mascot d-none d-md-block") {
+        img(src = MASCOT_URI.toString(), classes = "price-mascot d-none d-md-block") {
             attributes["aria-hidden"] = "true"
             alt = "mascot"
         }
