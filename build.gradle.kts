@@ -33,7 +33,7 @@ val html = tasks.register<JavaExec>("html") {
     description = "Generate index.html in site dir"
 
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.zalphion.control.MainKt")
+    mainClass.set("com.zalphion.controwl.MainKt")
 
     argumentProviders.add(CommandLineArgumentProvider {
         listOf(

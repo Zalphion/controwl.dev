@@ -1,0 +1,23 @@
+package com.zalphion.controwl.templates
+
+import com.zalphion.controwl.model.SectionId
+import kotlinx.html.*
+
+fun FlowContent.pageSection(
+    sectionId: SectionId,
+    title: String,
+    subtitle: String? = null,
+    block: DIV.() -> Unit
+) = section("section") {
+    id = sectionId.value
+
+    div("container section-title") {
+
+        h2 { +title }
+        if (subtitle != null) {
+            p { +subtitle }
+        }
+    }
+
+    div("container", block = block)
+}
