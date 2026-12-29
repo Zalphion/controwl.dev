@@ -1,6 +1,3 @@
-// out: ../css/main.css
-// You can use the "Easy Compile" VS Code extension to easily compile the scss files https://marketplace.visualstudio.com/items?itemName=refgd.easy-compile
-
 @use './variables';
 
 @use './components/buttons';
@@ -9,6 +6,7 @@
 @use './components/status-tile';
 @use './components/price-toggle';
 @use './components/tab-pane';
+@use './components/compare';
 @use './components/faq';
 @use './components/hero';
 

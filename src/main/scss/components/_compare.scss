@@ -1,0 +1,19 @@
+.compare-featured {
+  position: relative;
+
+  .compare-mascot {
+    position: absolute;
+    top: 24px;
+    right: -110px;
+    width: 200px;
+    height: auto;
+    transform: rotate(15deg);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .capability-card {
+    position: relative;
+    z-index: 1;
+  }
+}

@@ -2,7 +2,7 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
-import com.zalphion.control.ICON_URI
+import com.zalphion.control.MACSOT_URI
 import com.zalphion.control.templates.capabilityCard
 import kotlinx.html.*
 
@@ -58,11 +58,14 @@ fun FlowContent.compareSection() {
                 +"Great for self-hosting, and the cloud version supports a local proxy to mitigate availability concerns.  Variants feel very tacked on and difficult to use."
             }
         }
-        div("col-lg-6") {
+        div("col-lg-6 compare-featured") {
+            img(src = MACSOT_URI, alt = "", classes = "compare-mascot d-none d-xl-block") {
+                attributes["aria-hidden"] = "true"
+            }
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img(src = ICON_URI) {
+                        img(src = MACSOT_URI) {
                             height = "32px"
                         }
                         h3("mb-0") {

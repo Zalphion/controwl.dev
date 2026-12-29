@@ -4,7 +4,6 @@ import com.zalphion.controwl.saveSvg
 import com.zalphion.controwl.stripMetadata
 import io.freefair.gradle.plugins.sass.SassCompile
 import java.io.File
-import kotlin.apply
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -66,16 +65,18 @@ val generateControwlIcons = tasks.register<DefaultTask>("generateControwlIcons")
     group = "site"
     description = "Strip editor metadata and generate the Controwl icon variants"
 
-    val sourceFile = layout.projectDirectory.file("src/main/templates/icon-controwl.svg")
-    val outputFile = layout.buildDirectory.file("generated/icons/icon-controwl.svg")
+    val sourceDir = layout.projectDirectory.dir("src/main/svg")
+    val outputDir = layout.buildDirectory.dir("generated/icons")
 
-    inputs.file(sourceFile)
-    outputs.file(outputFile)
+    inputs.dir(sourceDir)
+    outputs.dir(outputDir)
 
     doLast {
-        sourceFile.asFile.loadSvg()
-            .apply { documentElement.stripMetadata() }
-            .saveSvg(outputFile.get().asFile)
+        for (file in sourceDir.asFileTree) {
+            val svg = file.loadSvg()
+            svg.documentElement.stripMetadata()
+            svg.saveSvg(outputDir.get().file(file.name).asFile)
+        }
     }
 }
 

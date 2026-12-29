@@ -16,7 +16,8 @@ const val DESCRIPTION = "$APP_NAME is a Feature Flags developer tool, helping de
 
 const val APP_URI = "https://app.controwl.dev"
 
-const val ICON_URI = "/static/img/icon-controwl.svg"
+const val FAVICON_URI = "/static/img/icon-controwl.svg"
+const val MACSOT_URI = "/static/img/mascot-controwl.svg"
 
 private val URI_REPO_SERVER = Uri.of("https://github.com/Zalphion/Controwl-Server")
 fun serverIssueUri(number: Int) = URI_REPO_SERVER.extend(Uri.of("issues/$number")).toString()

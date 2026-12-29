@@ -5,7 +5,8 @@ import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
 import com.zalphion.control.CORPORATION_NAME
 import com.zalphion.control.DESCRIPTION
-import com.zalphion.control.ICON_URI
+import com.zalphion.control.FAVICON_URI
+import com.zalphion.control.MACSOT_URI
 import com.zalphion.control.KEYWORDS
 import com.zalphion.control.STRUCTURED_DATA
 import com.zalphion.control.lib.property
@@ -28,7 +29,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
             div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                 a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                     href = "index.html"
-                    img(src = ICON_URI)
+                    img(src = MACSOT_URI)
                     h1("sitename") {
                         +APP_NAME
                     }
@@ -61,7 +62,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
         footer("container") {
             div("row gy-3") {
                 div("col-md-6 order-2 order-md-1") {
-                    img(src = ICON_URI, classes = "me-2") {
+                    img(src = FAVICON_URI, classes = "me-2") {
                         height = "24px"
                     }
                     strong("copyright") {
@@ -97,7 +98,7 @@ private fun HEAD.boilerPlate(title: String) {
         content = "width=device-width, initial-scale=1.0"
     }
     link(rel = "icon") {
-        href = ICON_URI
+        href = FAVICON_URI
     }
 
     // SEO meta
