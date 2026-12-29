@@ -10,6 +10,7 @@ const val SEO_DESCRIPTION = "$APP_NAME is a Feature Flags developer tool, helpin
     "feature rollout, for safer and more targeted releases. Available with a generous free tier in the cloud, or self-hosted."
 
 const val APP_URI = "https://app.controwl.dev"
+const val INDEX_PATH = "/index.html"
 
 val FAVICON_URI = Uri.of("/static/img/icon-controwl.svg")
 val MASCOT_URI = Uri.of("/static/img/mascot-controwl.svg")

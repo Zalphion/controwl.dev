@@ -1,5 +1,6 @@
 package com.zalphion.controwl.pages
 
+import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
 import com.zalphion.controwl.model.LinkData
 import com.zalphion.controwl.paddle.PaddleConfig
@@ -25,7 +26,7 @@ private val SECTION_REGULATORY = SectionId("regulatory")
 
 fun mainPage(paddleConfig: PaddleConfig, prices: Collection<LineItemDto>) = HtmlPage(
     subTitle = "Wise Releases Behoove You",
-    path = "/index.html",
+    path = INDEX_PATH,
     description = SEO_DESCRIPTION,
     structuredData = true,
     links = listOf(

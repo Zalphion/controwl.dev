@@ -5,10 +5,12 @@ import com.zalphion.controwl.paddle.PaddleConfig
 import com.zalphion.controwl.paddle.PaddleProduct
 import com.zalphion.controwl.paddle.PriceId
 import com.zalphion.controwl.paddle.PricePreviewData
+import com.zalphion.controwl.pages.Page
 import com.zalphion.controwl.pages.privacyPage
 import com.zalphion.controwl.pages.termsPage
-import com.zalphion.controwl.pages.PlainPage
 import com.zalphion.controwl.pages.mainPage
+import com.zalphion.controwl.pages.robotsPage
+import com.zalphion.controwl.pages.siteMapPage
 import org.http4k.core.Uri
 import java.io.File
 
@@ -66,32 +68,13 @@ fun main(args: Array<String>) {
         addAll(paddleClient.previewPrices("USD", get {it.usd}))
     }
 
-    val siteMapPath = "sitemap.xml"
+    val htmlPages = listOf(mainPage(paddleConfig, prices), termsPage(), privacyPage())
+    val siteMapPage = siteMapPage(siteUri, htmlPages)
+    val robotsPage = robotsPage(siteUri, siteMapPage)
 
-    val pages = listOf(
-        mainPage(paddleConfig, prices),
-        termsPage(),
-        privacyPage(),
-        PlainPage("robots.txt", renderPage = {
-            """User-agent: *
-Allow: /
+    fun Page.write() = siteDir.resolve(path.trimStart('/')).writeText(render(siteUri))
 
-Sitemap: ${siteUri.path(siteMapPath)}
-"""
-        })
-    )
-
-    val siteMap = PlainPage(siteMapPath, renderPage = {
-        val urls = pages.map { "<url><loc>${siteUri.path(it.path)}</loc></url>" }
-
-        """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.joinToString("\n")}
-</urlset>
-"""
-        })
-
-    for (page in pages + siteMap) {
-        siteDir.resolve(page.path.trimStart('/')).writeText(page.render(siteUri))
-    }
+    htmlPages.forEach { it.write() }
+    robotsPage.write()
+    siteMapPage.write()
 }

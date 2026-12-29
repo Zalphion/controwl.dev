@@ -6,6 +6,7 @@ import com.zalphion.controwl.CORPORATION_NAME
 import com.zalphion.controwl.FAVICON_URI
 import com.zalphion.controwl.MASCOT_URI
 import com.zalphion.controwl.ICON_ZALPHION_URI
+import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
 import com.zalphion.controwl.lib.HtmlAriaRole
 import com.zalphion.controwl.lib.ariaLabel
@@ -57,7 +58,7 @@ class HtmlPage(
             header("header d-flex align-items-center fixed-top") {
                 div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                     a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
-                        href = "/"
+                        href = INDEX_PATH
                         img(src = FAVICON_URI.toString()) {
                             alt = "Favicon"
                         }
