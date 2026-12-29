@@ -176,7 +176,7 @@ private fun HEAD.boilerPlate(page: HtmlPage, siteUri: Uri) {
         script(type = "application/ld+json") {
             unsafe {
                 with(Moshi) {
-                    structuredData(siteUri).asCompactJsonString()
+                    +structuredData(siteUri).asCompactJsonString()
                 }
             }
         }
