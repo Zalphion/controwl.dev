@@ -1,7 +1,3 @@
-// main: ../main.scss
-/*--------------------------------------------------------------
-# General Styling & Shared Classes
---------------------------------------------------------------*/
 body {
   color: var(--default-color);
   background-color: var(--background-color);
@@ -10,14 +6,17 @@ body {
 }
 
 a {
-  color: var(--accent-color);
-  text-decoration: none;
+  color: var(--heading-color);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
   transition: 0.3s;
-}
 
-a:hover {
-  color: color-mix(in srgb, var(--accent-color), transparent 25%);
-  text-decoration: none;
+  &:hover {
+      color: var(--heading-color);
+      text-decoration-color: var(--accent-color);
+  }
 }
 
 h1,

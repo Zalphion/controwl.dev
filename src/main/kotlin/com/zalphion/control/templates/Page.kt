@@ -6,7 +6,6 @@ import com.zalphion.control.APP_URI
 import com.zalphion.control.CORPORATION_NAME
 import com.zalphion.control.DESCRIPTION
 import com.zalphion.control.FAVICON_URI
-import com.zalphion.control.MACSOT_URI
 import com.zalphion.control.KEYWORDS
 import com.zalphion.control.STRUCTURED_DATA
 import com.zalphion.control.lib.property
@@ -29,7 +28,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
             div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                 a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                     href = "index.html"
-                    img(src = MACSOT_URI)
+                    img(src = FAVICON_URI)
                     h1("sitename") {
                         +APP_NAME
                     }
@@ -74,7 +73,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
                     div("links") {
                         a(href = "https://github.com/Zalphion/controwl.dev") {
                             target = "_blank"
-                            i("bi bi-github me-2")
+                            span("bi bi-github me-2")
                             +"Site Repository"
                         }
                         a(href = "/terms.html") {

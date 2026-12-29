@@ -59,7 +59,7 @@ fun FlowContent.regulatorySection() = div("row g-4") {
                     attributes["x-bind:class"] = "selected === 'noslop' ? 'visible z-1' : 'invisible pe-none z-0'"
                 }
                 badge {
-                    a(href = "https://brainmade.org", classes = "btn-secondary") {
+                    a(href = "https://brainmade.org") {
                         target = "_blank"
                         img {
                             src = "/static/img/logo-brainmade.svg"
@@ -111,7 +111,7 @@ We don't tolerate any vibe coding nor Agenetic Systems.  Instead, we make limite
                                     }
                                     a(href = serverIssueUri(16), classes = "text-nowrap") {
                                         target = "_blank"
-                                        i("bi bi-github me-1")
+                                        span("bi bi-github me-1")
                                         +"SLA Feature Request"
                                     }
                                 }

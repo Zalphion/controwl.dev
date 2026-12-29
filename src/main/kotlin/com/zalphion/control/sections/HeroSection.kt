@@ -18,7 +18,8 @@ fun SECTION.heroSection() {
             h1 {
                 +"Wise Releases Beh"
                 span("accent") {
-                    +"oo" }
+                    +"oo"
+                }
                 +"ve You"
             }
             p {

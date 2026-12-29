@@ -2,6 +2,7 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
+import com.zalphion.control.FAVICON_URI
 import com.zalphion.control.MACSOT_URI
 import com.zalphion.control.templates.capabilityCard
 import kotlinx.html.*
@@ -65,7 +66,7 @@ fun FlowContent.compareSection() {
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img(src = MACSOT_URI) {
+                        img(src = FAVICON_URI) {
                             height = "32px"
                         }
                         h3("mb-0") {

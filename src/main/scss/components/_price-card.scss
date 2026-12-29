@@ -13,6 +13,10 @@
     flex-direction: column;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
+    // place above mascot
+    position: relative;
+    z-index: 1;
+
     &:hover {
         border-color: color-mix(in srgb, var(--default-color), transparent 75%);
         box-shadow: var(--shadow-md);
@@ -128,6 +132,10 @@
         margin-top: 24px;
         padding-top: 24px;
         border-top: 1px solid var(--border-light);
+
+        .btn {
+            width: 100%;
+        }
     }
 }
 
@@ -145,4 +153,15 @@
     .price-card {
         padding: 20px;
     }
+}
+
+.price-mascot {
+    position: absolute;
+    right: 20px;
+    bottom: -120px;
+    width: 200px;
+    height: auto;
+    transform: rotate(180deg);
+    pointer-events: none;
+    user-select: none;
 }

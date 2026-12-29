@@ -13,7 +13,15 @@
   }
 
   .accent {
+    display: inline-block;
+    vertical-align: baseline;
     color: var(--accent-color);
+    font-weight: 900;
+
+    // Places a solid dark disc centered behind each 'o'
+    background: radial-gradient(circle at 50% 55%, var(--heading-color) 0.22em, transparent 0.24em);
+    background-size: 50% 100%;
+    background-repeat: repeat-x;
   }
 
   .hero-wrapper {

@@ -31,6 +31,10 @@
       justify-content: space-between;
       white-space: nowrap;
       transition: 0.3s;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
 
       i {
         font-size: 12px;
@@ -44,10 +48,9 @@
       padding-right: 0;
     }
 
-    li:hover>a,
-    .active,
-    .active:focus {
+    li:hover>a {
       color: var(--nav-hover-color);
+      text-decoration-color: var(--accent-color);
     }
 
     .dropdown {
@@ -82,9 +85,9 @@
         }
 
         a:hover,
-        .active:hover,
         li:hover>a {
           color: var(--nav-dropdown-hover-color);
+          text-decoration-color: var(--accent-color);
         }
       }
 
@@ -154,6 +157,10 @@
       justify-content: space-between;
       white-space: nowrap;
       transition: 0.3s;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
 
       i {
         font-size: 12px;
@@ -175,17 +182,9 @@
       }
     }
 
-    a:hover,
-    .active,
-    .active:focus {
+    a:hover {
       color: var(--nav-dropdown-hover-color);
-    }
-
-    .active i,
-    .active:focus i {
-      background-color: var(--accent-color);
-      color: var(--contrast-color);
-      transform: rotate(180deg);
+      text-decoration-color: var(--accent-color);
     }
 
     .dropdown {

@@ -21,12 +21,9 @@
         transition: color 0.2s ease;
 
         &:hover {
-            .faq-number {
-                color: var(--accent-color);
-            }
-
             h3 {
-                color: var(--accent-color);
+                color: var(--heading-color);
+                text-decoration-color: var(--accent-color);
             }
         }
     }
@@ -37,8 +34,12 @@
         line-height: 1.5;
         margin: 0;
         flex: 1;
-        transition: color 0.2s ease;
+        transition: color 0.2s ease, text-decoration-color 0.2s ease;
         letter-spacing: -0.01em;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 2px;
     }
 
     .faq-toggle {
@@ -87,16 +88,6 @@
 }
 
 .faq-active {
-    .faq-header {
-        .faq-number {
-            color: var(--accent-color);
-        }
-
-        h3 {
-            color: var(--accent-color);
-        }
-    }
-
     .faq-content {
         grid-template-rows: 1fr;
         visibility: visible;
@@ -106,6 +97,5 @@
 
     .faq-toggle {
         transform: rotate(45deg);
-        color: var(--accent-color);
     }
 }

@@ -1,16 +1,15 @@
 .btn-primary {
-    background: var(--heading-color);
-    color: var(--contrast-color);
+    background: var(--accent-color);
+    color: var(--default-color);
     font-weight: 500;
     font-size: 14px;
     padding: 10px 24px;
     border-radius: 6px;
-    border: 1px solid var(--heading-color);
     transition: background 0.2s ease;
 
     &:hover {
-        background: color-mix(in srgb, var(--heading-color), transparent 10%);
-        color: var(--contrast-color);
+        background: color-mix(in srgb, var(--accent-color), black 15%);
+        color: var(--default-color);
     }
 
     &:focus {
@@ -19,18 +18,17 @@
 }
 
 .btn-secondary {
-    background: transparent;
-    color: var(--heading-color);
+    color: var(--contrast-color);
+    background: var(--heading-color);
     font-weight: 500;
     font-size: 14px;
     padding: 10px 24px;
     border-radius: 6px;
-    border: 1px solid color-mix(in srgb, var(--default-color), transparent 70%);
     transition: all 0.2s ease;
 
     &:hover {
-        background: var(--surface-color);
-        border-color: color-mix(in srgb, var(--default-color), transparent 50%);
+        background: color-mix(in srgb, var(--heading-color), white 15%);
+        color: var(--contrast-color);
     }
 
     &:focus {
