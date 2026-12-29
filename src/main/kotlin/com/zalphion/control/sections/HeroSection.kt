@@ -16,10 +16,9 @@ fun SECTION.heroSection() {
     div("hero-wrapper") {
         div("hero-text-center") {
             h1 {
-                +"Wise Releases Be"
-                span {
-                    // TODO accentuate
-                    +"hoo" }
+                +"Wise Releases Beh"
+                span("accent") {
+                    +"oo" }
                 +"ve You"
             }
             p {
