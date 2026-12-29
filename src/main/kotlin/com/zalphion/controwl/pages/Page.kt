@@ -165,7 +165,7 @@ private fun HEAD.boilerPlate(page: HtmlPage, siteUri: Uri) {
     }
     meta {
         property = "og:image"
-        content = siteUri.extend(ICON_ZALPHION_URI).toString()
+        content = siteUri.extend(FAVICON_URI).toString()
     }
     meta {
         property = "og:type"
@@ -239,7 +239,7 @@ private fun structuredData(siteUri: Uri) = MoshiObject(
             "legalName" to MoshiString(CORPORATION_NAME),
             "url" to MoshiString(siteUri.toString()),
             "sameAs" to MoshiArray(MoshiString("https://github.com/Zalphion")),
-            "logo" to MoshiString(siteUri.path("/static/img/icon-zalphion.png").toString()),
+            "logo" to MoshiString(siteUri.extend(ICON_ZALPHION_URI).toString()),
             "description" to MoshiString("Zalphion builds software focused on precision and long-term stability. We prioritize architectural integrity and maintainability over short-term trends.")
         ),
         MoshiObject(
