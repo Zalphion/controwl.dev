@@ -58,13 +58,15 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
         bodyContent()
 
         footer {
-            div("row gy-3") {
+            div("row gy-3") { // wrapper required to vertically centre
                 div("col-md-6 order-2 order-md-1") {
-                    img(src = MASCOT_URI, classes = "me-2") {
-                        height = "24px"
-                    }
-                    strong("copyright") {
-                        +"© ${CORPORATION_NAME.trimEnd('.')}"
+                    div("copyright") {
+                        img(src = MASCOT_URI, classes = "me-2") {
+                            height = "24px"
+                        }
+                        strong {
+                            +"© ${CORPORATION_NAME.trimEnd('.')}"
+                        }
                     }
                 }
 

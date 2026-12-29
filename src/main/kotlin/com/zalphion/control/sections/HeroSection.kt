@@ -9,19 +9,19 @@ import kotlinx.html.*
 fun SECTION.heroSection() {
     classes += "hero"
 
-    img(src = MASCOT_URI, alt = "", classes = "hero-mascot d-none d-lg-block") {
-        attributes["aria-hidden"] = "true"
-    }
-
     div("hero-wrapper") {
         div("hero-text-center") {
             h1 {
-                +"Wise Releases Beh"
-                img(src = "/static/img/eyes.svg") {
-                    alt = "oo"
-                    height = "48px"
+                +"Wise Releases "
+                span("text-nowrap") { // never break up the "behoove"
+                    +"Beh"
+                    img(src = "/static/img/eyes.svg") {
+                        alt = "oo"
+                        height = "32px"
+                    }
+                    +"ve"
                 }
-                +"ve You"
+                + " You"
             }
             p {
                 +"$APP_NAME is a Feature Flag Management System for developer-oriented teams,"
@@ -50,5 +50,9 @@ fun SECTION.heroSection() {
                 }
             }
         }
+    }
+
+    img(src = MASCOT_URI, alt = "", classes = "hero-mascot d-none d-lg-block") {
+        attributes["aria-hidden"] = "true"
     }
 }
