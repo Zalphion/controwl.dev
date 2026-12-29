@@ -42,10 +42,12 @@
     margin: 0 0 0 30px;
     border-radius: 50px;
     transition: 0.3s;
+    text-decoration: none; // don't underline
 
     &:hover {
-      color: var(--default-color);
-      background: color-mix(in srgb, var(--accent-color), transparent 15%);
+        background: color-mix(in srgb, var(--accent-color), black 15%);
+        color: var(--default-color);
+        box-shadow: 0 12px 40px color-mix(in srgb, var(--accent-color), transparent 50%);
     }
   }
 
