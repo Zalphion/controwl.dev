@@ -28,8 +28,6 @@ fun FlowContent.pricingSection(
         }.toMap()
     }.toMap()
 
-    println(data)
-
     xData = """{
         hosted: false,
         currencyCode: '$defaultCurrencyCode',

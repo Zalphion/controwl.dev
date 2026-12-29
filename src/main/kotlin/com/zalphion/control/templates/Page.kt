@@ -61,6 +61,9 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
         footer("container") {
             div("row gy-3") {
                 div("col-md-6 order-2 order-md-1") {
+                    img(src = ICON_URI, classes = "me-2") {
+                        height = "24px"
+                    }
                     strong("copyright") {
                         +"© ${CORPORATION_NAME.trimEnd('.')}"
                     }

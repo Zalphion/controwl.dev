@@ -4,7 +4,8 @@ import argo.jdom.JsonNode
 import com.zalphion.control.model.Background
 import com.zalphion.control.model.BadgeData
 import argo.jdom.JsonNodeFactories.*
-import java.net.URI
+import org.http4k.core.Uri
+import org.http4k.core.extend
 import argo.jdom.JsonNodeFactories.`object` as obj
 
 const val APP_NAME = "Controwl"
@@ -17,9 +18,11 @@ const val APP_URI = "https://app.controwl.dev"
 
 const val ICON_URI = "/static/img/icon-controwl.svg"
 
-private val URI_REPO_SERVER: URI = URI.create("https://github.com/Zalphion/Controwl-Server")
-fun serverIssueUri(number: Int) = URI_REPO_SERVER.resolve("issues/$number").toString()
-fun serverViewUri(viewId: String) = URI_REPO_SERVER.resolve("issues/views/$viewId").toString()
+private val URI_REPO_SERVER = Uri.of("https://github.com/Zalphion/Controwl-Server")
+fun serverIssueUri(number: Int) = URI_REPO_SERVER.extend(Uri.of("issues/$number")).toString()
+fun serverViewUri(viewId: String) = URI_REPO_SERVER.extend(Uri.of("issues/views/$viewId")).toString()
+
+val SELF_HOSTED_DOCS_URI = URI_REPO_SERVER.extend(Uri.of("blob/main/HOSTED.md")).toString()
 
 val KEYWORDS = listOf(
     "feature flags",

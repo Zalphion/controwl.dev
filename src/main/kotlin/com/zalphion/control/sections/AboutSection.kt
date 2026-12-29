@@ -2,6 +2,7 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
+import com.zalphion.control.SELF_HOSTED_DOCS_URI
 import kotlinx.html.*
 
 fun SECTION.aboutSection() {
@@ -25,7 +26,12 @@ fun SECTION.aboutSection() {
                 a(classes = "btn-get-started") {
                     href = APP_URI
                     target = "_blank"
-                    +"Get Started"
+                    +"Cloud Login"
+                }
+                a(classes = "btn-get-started") {
+                    href = SELF_HOSTED_DOCS_URI
+                    target = "_blank"
+                    +"Self-Hosted"
                 }
                 a(classes = "btn-watch") {
                     href = "#" // TODO demo video

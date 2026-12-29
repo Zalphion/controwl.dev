@@ -26,19 +26,6 @@ fun FlowContent.faqSection() {
                         +" The free tier has no time limit and no missing capabilities."
                     }
                 }
-                item("What makes $APP_NAME unique?") {
-                    ul {
-                        li { +"Inexpensive and flat pricing" }
-                        li { +"Self-hostable at any tier" }
-                        li { +"All capabilities available in the free tier" }
-                    }
-                }
-                item("Do you Support Enterprise Feature X?") {
-                    p {
-                        strong { +"Probably not" }
-                        +".  We focus on smaller teams, driven by engineering over management"
-                    }
-                }
                 item("The app doesn't check off an important requirement!") {
                     p {
                         +"Check out the "
@@ -75,14 +62,14 @@ fun FlowContent.faqSection() {
                 item("Can I have more than on and off?") {
                     p {
                         strong { +"Yes." }
-                        +" Flags return variants, and you can define any number of them when you create a flag."
+                        +" Flags return variants, and you can define any number of them."
                     }
                 }
                 item("Will my users get the same variant every time?") {
                     p {
                         strong { +"Yes." }
                         +" $APP_NAME uses the ubiquitous CRC32 algorithm to assign each subject to a consistent bucket from 0 to 100."
-                        +" If you order your variants carefully, you can even ensure that targeting changes won't disable a subject that was previously enabled."
+                        +" If you order your variants carefully, you can even ensure that targeting updates won't disable a subject that was previously enabled."
                     }
                 }
                 item("What's the difference between a flag and property?") {
@@ -104,8 +91,7 @@ fun FlowContent.faqSection() {
                 item("You're missing an SDK for my language!") {
                     p {
                         +"Feel free to make your own, and tell us about it.  We'd be happy to include it as a community SDK."
-                        +" While we don't yet have a specification for you to follow, the Kotlin SDK is currently the reference implementation."
-                        +" We highly discourage you from following the SDKs of weakly-typed or unexpressive languages, like Python, TypeScript, or Go."
+                        +" The Kotlin SDK is currently the reference implementation."
                     }
                 }
             }

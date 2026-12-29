@@ -117,10 +117,10 @@ We don't tolerate any vibe coding nor Agenetic Systems.  Instead, we make limite
                                 }
                             }
                         }
-                        item("Each SDK takes great care to insolate your application from faults")
                         item("You retain full ownership of the data you submit")
-                        item("Cancel at any time for a pro-rated refund")
-                        item("Paid Entitlements on the Self-Hosted Edition require activation with a cloud team.")
+                        item("Paid Self-Hosted entitlements require online activation and renewal")
+                        item("Each SDK takes great care to insolate your application from faults")
+                        item("Cancel at any time")
                     }
                 }
             }
@@ -144,7 +144,7 @@ We don't tolerate any vibe coding nor Agenetic Systems.  Instead, we make limite
                         item("Data is encrypted at rest and in transit over the public internet")
                         item("We use Paddle as our Billing Service, and share only the data necessary to operate it")
                         item("Deleted resources have their data removed from active systems immediately")
-                        item("Self-Hosted Deployments share only the data necessary for licencing")
+                        item("Self-Hosted Deployments share only the data necessary for entitlement sync")
                     }
                 }
             }

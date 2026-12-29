@@ -16,8 +16,9 @@ fun FlowContent.capabilitiesSection() = tabPane {
         }
         listBuilder {
             item("Variant-Based: Multi-value flags are much more flexible than on/off toggles")
+            item("Algebraic Targeting Rules: As advanced or as simple as you need them to be")
             item("Subject Attributes: Incorporate structured data into targeting rules")
-            item("Audiences: Reusable targeting rules for common segments")
+            item("Audiences: Reusable rules for common segments")
         }
     }
 
@@ -28,10 +29,11 @@ fun FlowContent.capabilitiesSection() = tabPane {
         iconClass = "bi bi-wrench"
     ) {
         p {
-            +"Subscribe your application to config changes.  No new deployment required."
+            +"Subscribe your application to the latest config."
         }
         listBuilder {
             item("Typed properties ensure values are correct")
+            item("Always up-to-date;  no restart or deployment required")
             item("Version history and rollbacks")
         }
     }
