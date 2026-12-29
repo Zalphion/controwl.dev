@@ -7,6 +7,7 @@ import com.zalphion.control.CORPORATION_NAME
 import com.zalphion.control.DESCRIPTION
 import com.zalphion.control.FAVICON_URI
 import com.zalphion.control.KEYWORDS
+import com.zalphion.control.MASCOT_URI
 import com.zalphion.control.STRUCTURED_DATA
 import com.zalphion.control.lib.property
 import com.zalphion.control.model.LinkData
@@ -22,9 +23,7 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
     }
 
     body {
-        header("header d-flex align-items-center sticky-top") {
-            id = "header"
-
+        header("header d-flex align-items-center fixed-top") {
             div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                 a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                     href = "index.html"
@@ -58,10 +57,10 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
 
         bodyContent()
 
-        footer("container") {
+        footer {
             div("row gy-3") {
                 div("col-md-6 order-2 order-md-1") {
-                    img(src = FAVICON_URI, classes = "me-2") {
+                    img(src = MASCOT_URI, classes = "me-2") {
                         height = "24px"
                     }
                     strong("copyright") {

@@ -3,7 +3,7 @@ package com.zalphion.control.sections
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
 import com.zalphion.control.FAVICON_URI
-import com.zalphion.control.MACSOT_URI
+import com.zalphion.control.MASCOT_URI
 import com.zalphion.control.templates.capabilityCard
 import kotlinx.html.*
 
@@ -60,7 +60,7 @@ fun FlowContent.compareSection() {
             }
         }
         div("col-lg-6 compare-featured") {
-            img(src = MACSOT_URI, alt = "", classes = "compare-mascot d-none d-xl-block") {
+            img(src = MASCOT_URI, alt = "", classes = "compare-mascot d-none d-xl-block") {
                 attributes["aria-hidden"] = "true"
             }
             competitorCard(
@@ -79,7 +79,7 @@ fun FlowContent.compareSection() {
                 selfHosted = "Available at any tier, plus unlimited audit log retention",
                 sdks = "Major Server-side platforms",
                 action = {
-                    a(classes = "btn-primary") {
+                    a(classes = "btn btn-primary") {
                         target = "_blank"
                         href = APP_URI
                         +"Get Started"

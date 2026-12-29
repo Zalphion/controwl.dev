@@ -1,7 +1,7 @@
 package com.zalphion.control.sections
 
 import com.zalphion.control.APP_URI
-import com.zalphion.control.MACSOT_URI
+import com.zalphion.control.MASCOT_URI
 import com.zalphion.control.components.bsSelect
 import com.zalphion.control.lib.alpineClasses
 import com.zalphion.control.lib.ariaLabel
@@ -178,7 +178,7 @@ private fun FlowContent.price(
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
-        img(src = MACSOT_URI, alt = "", classes = "price-mascot d-none d-xl-block") {
+        img(src = MASCOT_URI, alt = "", classes = "price-mascot d-none d-xl-block") {
             attributes["aria-hidden"] = "true"
         }
     }

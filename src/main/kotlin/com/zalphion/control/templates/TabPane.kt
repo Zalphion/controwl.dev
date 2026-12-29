@@ -21,8 +21,8 @@ class TabPaneBuilder {
     fun tab(
         id: String,
         title: String,
-        subtitle: String?,
         iconClass: String,
+        subtitle: String? = null,
         badge: (SPAN.() -> Unit)? = null,
         content: DIV.() -> Unit
     ) {

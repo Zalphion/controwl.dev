@@ -56,7 +56,7 @@
     }
 
     .switch input:checked+.slider {
-        background: var(--heading-color);
+        background: var(--accent-color);
 
         &::before {
             transform: translateX(20px);

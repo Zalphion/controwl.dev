@@ -1,6 +1,7 @@
 .hero {
-  padding: 100px 0 60px;
+  padding: 140px 0 60px;
   position: relative;
+  background-color: var(--heading-color);
 
   .hero-mascot {
     position: absolute;
@@ -10,18 +11,6 @@
     height: auto;
     pointer-events: none;
     user-select: none;
-  }
-
-  .accent {
-    display: inline-block;
-    vertical-align: baseline;
-    color: var(--accent-color);
-    font-weight: 900;
-
-    // Places a solid dark disc centered behind each 'o'
-    background: radial-gradient(circle at 50% 55%, var(--heading-color) 0.22em, transparent 0.24em);
-    background-size: 50% 100%;
-    background-repeat: repeat-x;
   }
 
   .hero-wrapper {
@@ -55,7 +44,7 @@
       font-weight: 700;
       line-height: 1.15;
       margin-bottom: 1.5rem;
-      color: var(--heading-color);
+      color: var(--background-color);
 
       @media (max-width: 768px) {
         font-size: 2.25rem;
@@ -65,7 +54,7 @@
     p {
       font-size: 1.125rem;
       line-height: 1.8;
-      color: color-mix(in srgb, var(--default-color), transparent 25%);
+      color: color-mix(in srgb, var(--background-color), transparent 25%);
       margin-bottom: 2.5rem;
       max-width: 650px;
       margin-left: auto;
@@ -89,13 +78,11 @@
       font-weight: 600;
       text-decoration: none;
       transition: all 0.3s ease;
-      box-shadow: 0 8px 30px color-mix(in srgb, var(--accent-color), transparent 60%);
 
       &:hover {
         background: color-mix(in srgb, var(--accent-color), black 15%);
         color: var(--default-color);
-        transform: translateY(-3px);
-        box-shadow: 0 12px 40px color-mix(in srgb, var(--accent-color), transparent 50%);
+        transform: scale(1.1);
       }
     }
 
@@ -103,7 +90,7 @@
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      color: var(--heading-color);
+      color: var(--accent-color);
       text-decoration: none;
       font-weight: 600;
       padding: 10px 24px;

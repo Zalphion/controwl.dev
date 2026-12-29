@@ -26,14 +26,14 @@ fun FlowContent.faqSection() {
                         +" The free tier has no time limit and no missing capabilities."
                     }
                 }
-                item("The app doesn't check off an important requirement!") {
+                item("The app doesn't satisfy an important requirement of mine!") {
                     p {
                         +"Check out the "
                         a(href = serverViewUri("MDQ6VmlldzM5MjYw")) {
                             target = "_blank"
                             +"Feature Requests"
                         }
-                        +". If your requirement is already there, add a $THUMBS_UP. If not, feel free to submit a new one."
+                        +". If it's already there, add a $THUMBS_UP. If not, feel free to submit a new one."
                     }
                 }
                 item("Why don't you support client-side SDKs?") {

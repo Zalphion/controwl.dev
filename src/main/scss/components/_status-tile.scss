@@ -47,11 +47,3 @@
         border-radius: 12px;
     }
 }
-
-a:has(> .status-tile) {
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: none;
-  }
-}

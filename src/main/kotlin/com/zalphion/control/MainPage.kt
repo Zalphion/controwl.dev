@@ -26,7 +26,7 @@ private val SECTION_REGULATORY = SectionId("regulatory")
 
 fun mainPage(paddleConfig: PaddleConfig, prices: Collection<LineItemDto>) = createHTML().html {
     page(
-        subtitle = "Feature Flags for Developers",
+        subtitle = "Wise Releases Behoove You",
         links = listOf(
             LinkData("Home", SECTION_HERO.toSelector()),
             LinkData("Capabilities", SECTION_CAPABILITIES.toSelector()),

@@ -71,8 +71,8 @@
     }
 
     &:hover {
-        border-color: color-mix(in srgb, var(--default-color), transparent 75%);
-        background: color-mix(in srgb, var(--surface-color), var(--default-color) 3%);
+        border-color: color-mix(in srgb, var(--accent-color), transparent 50%);
+        background: color-mix(in srgb, var(--surface-color), var(--accent-color) 3%);
     }
 
     &.current {

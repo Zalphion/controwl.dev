@@ -7,15 +7,18 @@ No public collaboration is intended.
 
 ## About
 
-The site is completely static, but I don't enjoy working with raw HTML and CSS.
-Instead, I've built an SSG (Static Site Generator) with Gradle and kotlinx.html.
-Elements of the underlying template have been extracted into components,
-and used to construct the site.
+This site is a Static Site Generator (SSG), built with Gradle and kotlinx.html.
+Elements of the underlying Landia template have been partially extracted into
+components, and used to construct the site.
 
-In the original template, CSS was used to approximate interactivity;
-this has been mostly replaced by Alpine.js.
+Interactivity has been replaced with Alpine.js; eliminating bootstrap js and most of the custom js.
 Any hardcoded dependencies have been pruned and replaced with Gradle webjars.
 These are injected by Gradle into the distribution package at build time.
+
+## TODO
+
+- Compile bootstrap with custom theme (eliminate remainder of landia styles)
+- Showcase Video
 
 ## Licence
 

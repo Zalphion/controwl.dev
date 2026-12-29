@@ -23,7 +23,7 @@
     }
 
     &.recommended {
-        border-color: var(--heading-color);
+        border-color: var(--accent-color);
         box-shadow: var(--shadow-md);
         position: relative;
 
@@ -31,12 +31,13 @@
             position: absolute;
             top: -12px;
             left: 24px;
-            background: var(--heading-color);
-            color: var(--contrast-color);
+            background: var(--accent-color);
+            color: var(--heading-color);
             font-size: 12px;
             font-weight: 600;
             padding: 4px 12px;
             border-radius: 6px;
+            border: 1px solid var(--default-color);
             letter-spacing: 0.02em;
         }
     }

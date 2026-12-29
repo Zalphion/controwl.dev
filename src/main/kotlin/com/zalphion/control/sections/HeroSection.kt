@@ -2,14 +2,14 @@ package com.zalphion.control.sections
 
 import com.zalphion.control.APP_NAME
 import com.zalphion.control.APP_URI
-import com.zalphion.control.MACSOT_URI
+import com.zalphion.control.MASCOT_URI
 import com.zalphion.control.SELF_HOSTED_DOCS_URI
 import kotlinx.html.*
 
 fun SECTION.heroSection() {
     classes += "hero"
 
-    img(src = MACSOT_URI, alt = "", classes = "hero-mascot d-none d-lg-block") {
+    img(src = MASCOT_URI, alt = "", classes = "hero-mascot d-none d-lg-block") {
         attributes["aria-hidden"] = "true"
     }
 
@@ -17,8 +17,9 @@ fun SECTION.heroSection() {
         div("hero-text-center") {
             h1 {
                 +"Wise Releases Beh"
-                span("accent") {
-                    +"oo"
+                img(src = "/static/img/eyes.svg") {
+                    alt = "oo"
+                    height = "48px"
                 }
                 +"ve You"
             }
