@@ -8,9 +8,9 @@ fun FlowContent.statusTile(
     iconUrl: String,
     badge: BadgeData? = null
 ) = div("status-tile") {
-    img("tile-icon") {
-        src = iconUrl
+    img(classes = "tile-icon", src = iconUrl) {
         height = "32px"
+        alt = title
     }
     div("tile-content") {
         h4 { +title }

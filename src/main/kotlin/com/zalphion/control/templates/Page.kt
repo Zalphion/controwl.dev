@@ -27,7 +27,9 @@ fun HTML.page(subtitle: String?, links: List<LinkData>, bodyContent: BODY.() -> 
             div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                 a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                     href = "index.html"
-                    img(src = FAVICON_URI)
+                    img(src = FAVICON_URI) {
+                        alt = "Favicon"
+                    }
                     h1("sitename") {
                         +APP_NAME
                     }

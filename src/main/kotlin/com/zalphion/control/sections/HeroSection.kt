@@ -52,7 +52,7 @@ fun SECTION.heroSection() {
         }
     }
 
-    img(src = MASCOT_URI, alt = "", classes = "hero-mascot d-none d-lg-block") {
+    img(src = MASCOT_URI, alt = "mascot", classes = "hero-mascot d-none d-md-block") {
         attributes["aria-hidden"] = "true"
     }
 }

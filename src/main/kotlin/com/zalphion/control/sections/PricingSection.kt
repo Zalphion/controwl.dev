@@ -178,8 +178,9 @@ private fun FlowContent.price(
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
-        img(src = MASCOT_URI, alt = "", classes = "price-mascot d-none d-xl-block") {
+        img(src = MASCOT_URI, classes = "price-mascot d-none d-md-block") {
             attributes["aria-hidden"] = "true"
+            alt = "mascot"
         }
     }
 

@@ -12,9 +12,9 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    img {
-                        src = "/static/img/logo-configcat.svg"
+                    img(src = "/static/img/logo-configcat.svg") {
                         height = "32px"
+                        alt = "ConfigCat"
                     }
                 },
                 freePlan = "Generous, but subject to a 2 environment limit",
@@ -28,9 +28,9 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    img {
-                        src = "/static/img/logo-launch-darkly.svg"
+                    img(src = "/static/img/logo-launch-darkly.svg") {
                         height = "32px"
+                        alt = "LaunchDarkly"
                     }
                 },
                 freePlan = "Hamstrung by the client limit; maximum 5 across all environments and developers",
@@ -46,9 +46,9 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    img {
-                        src = "/static/img/logo-unleash.svg"
+                    img(src = "/static/img/logo-unleash.svg") {
                         height = "32px"
+                        alt = "Unleash"
                     }
                 },
                 freePlan = "Great, unless you need more than a single application and 2 environments",
@@ -60,14 +60,16 @@ fun FlowContent.compareSection() {
             }
         }
         div("col-lg-6 compare-featured") {
-            img(src = MASCOT_URI, alt = "", classes = "compare-mascot d-none d-xl-block") {
+            img(src = MASCOT_URI, classes = "compare-mascot d-none d-md-block") {
                 attributes["aria-hidden"] = "true"
+                alt = "mascot"
             }
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
                         img(src = FAVICON_URI) {
                             height = "32px"
+                            alt = "Favicon"
                         }
                         h3("mb-0") {
                             +APP_NAME

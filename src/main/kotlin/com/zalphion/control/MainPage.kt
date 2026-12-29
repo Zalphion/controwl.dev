@@ -16,7 +16,7 @@ import com.zalphion.control.templates.page
 import kotlinx.html.*
 import kotlinx.html.stream.createHTML
 
-private val SECTION_HERO = SectionId("about")
+private val SECTION_HERO = SectionId("hero")
 private val SECTION_CAPABILITIES = SectionId("capabilities")
 private val SECTION_PRICING = SectionId("pricing")
 private val SECTION_COMPARE = SectionId("compare")

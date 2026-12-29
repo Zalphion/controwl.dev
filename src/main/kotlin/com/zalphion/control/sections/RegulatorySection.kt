@@ -15,9 +15,9 @@ fun FlowContent.regulatorySection() = div("row g-4") {
             badge = {
                 a(href = "https://brainmade.org") {
                     target = "_blank"
-                    img {
-                        src = "/static/img/logo-brainmade.svg"
+                    img(src = "/static/img/logo-brainmade.svg") {
                         height = "32"
+                        alt = "BrainMade"
                     }
                 }
             }

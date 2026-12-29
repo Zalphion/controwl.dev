@@ -5,7 +5,7 @@
 
   .hero-mascot {
     position: absolute;
-    left: calc(50% + 340px);
+    right: max(0px, calc(50% - 640px));
     bottom: -85px;
     width: 300px;
     pointer-events: none;
