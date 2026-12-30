@@ -100,6 +100,7 @@ class HtmlPage(
                         }
                     }
 
+                    // TODO make configurable.  Other pages will want to go back home instead
                     a(classes = "btn-getstarted") {
                         href = APP_URI
                         +"Cloud Login"
