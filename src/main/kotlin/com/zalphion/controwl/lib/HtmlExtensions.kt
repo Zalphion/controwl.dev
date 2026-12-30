@@ -15,6 +15,10 @@ fun cssStyle(vararg styles: Pair<String, String>) =
     styles.joinToString(";") { [key, value] -> "$key: $value" }
 
 var HTMLTag.ariaLabel by stringAttribute("aria-label")
+var HTMLTag.ariaControls by stringAttribute("aria-controls")
+var HTMLTag.ariaHidden by booleanAttribute("aria-hidden")
+var HTMLTag.ariaExpanded by booleanAttribute("aria-expanded")
+var HTMLTag.ariaLabelledBy by stringAttribute("aria-labelledby")
 
 var HTMLTag.ariaRole: HtmlAriaRole?
     get() = HtmlAriaRole.entries.first { it.toString().equals(attributes["role"].orEmpty(), ignoreCase = true) }
@@ -35,6 +39,20 @@ fun stringAttribute(attributeName: String) = object : ReadWriteProperty<HTMLTag,
     override fun setValue(thisRef: HTMLTag, property: KProperty<*>, value: String?) {
         if (value != null) {
             thisRef.attributes[attributeName] = value
+        } else {
+            thisRef.attributes.remove(attributeName)
+        }
+    }
+}
+
+fun booleanAttribute(attributeName: String) = object : ReadWriteProperty<HTMLTag, Boolean?> {
+    override fun getValue(thisRef: HTMLTag, property: KProperty<*>): Boolean? {
+        return thisRef.attributes[attributeName]?.toBooleanStrict()
+    }
+
+    override fun setValue(thisRef: HTMLTag, property: KProperty<*>, value: Boolean?) {
+        if (value != null) {
+            thisRef.attributes[attributeName] = value.toString()
         } else {
             thisRef.attributes.remove(attributeName)
         }

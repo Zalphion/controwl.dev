@@ -22,8 +22,11 @@ footer {
         }
 
         a {
-            color: color-mix(in srgb, var(--background-color), transparent 30%);
-            font-size: 13px;
+            color: color-mix(in srgb, var(--background-color), transparent 20%);
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 4px;
         }
     }
 }

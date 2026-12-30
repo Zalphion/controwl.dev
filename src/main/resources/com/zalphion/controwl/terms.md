@@ -8,7 +8,7 @@ By creating an account or using the Service, you agree to these Terms. If you do
 
 ## 1. The Service
 
-The Service provides hosted feature flag management, configuration, and related functionality for software applications.
+The Service provides feature flag management, configuration, and related functionality for software applications.
 
 The Service is provided primarily as a developer tool. It is not designed or certified for safety-critical applications.
 
@@ -38,7 +38,7 @@ You agree not to:
 - Conduct security exploitation attempts or unauthorized probing of the Service.
 - Circumvent usage limits, subscription entitlements, rate limits, or cache-control directives.
 - Generate excessive or abusive API traffic.
-- Resell, sublicense, or use the Service to operate a competing hosted feature flag service.
+- Resell, sublicense, or use the Service to operate a competing feature flag service.
 - Use the Service in a manner that places unreasonable demands on its infrastructure.
 
 We may throttle requests, restrict functionality, suspend access,
@@ -170,12 +170,12 @@ We may suspend or terminate access immediately where necessary to:
 We may also terminate an individual customer's subscription for convenience by providing at least 30 days' notice.
 Where applicable, we will provide a prorated refund for the unused portion of the subscription.
 
-If we discontinue the hosted Service entirely, we will provide at least 30 days' notice where reasonably practicable.
+If we discontinue the cloud Service entirely, we will provide at least 30 days' notice where reasonably practicable.
 
 Customers with an account at the time of discontinuation will be entitled to unlock and use the corresponding self-hosted
 edition of the Service without charge, subject to its applicable licence terms.
 
-Following termination or discontinuation, continued access to hosted customer data is not guaranteed.
+Following termination or discontinuation, continued access to cloud customer data is not guaranteed.
 We recommend maintaining appropriate copies of any information necessary for your operations.
 
 Termination or subscription cancellation does not automatically delete a team's data.
@@ -267,7 +267,7 @@ You retain ownership and control of that data and are responsible for its handli
 
 ### 17.2 Cloud Registration and Entitlements
 
-Each self-hosted team may be registered with a corresponding team in our hosted Service (a "cloud team").
+Each self-hosted team may be registered with a corresponding team in our cloud Service (a "cloud team").
 The cloud team manages the subscription entitlements for the registered self-hosted team.
 
 Entitlements are assigned and managed on a per-team basis, not per server or deployment.
@@ -287,7 +287,7 @@ teams registered with it.
 We do not operate or maintain your self-hosted deployment and are not responsible for its availability or operation.
 
 Subscription entitlements may include support services, with the level of support determined by the
-applicable subscription plan. This applies to both hosted and self-hosted teams.
+applicable subscription plan. This applies to both cloud and self-hosted teams.
 Support is limited to what is included in the applicable plan or separately agreed.
 
 The disclaimers, limitation of liability, acceptable-use requirements, and other applicable provisions of these Terms

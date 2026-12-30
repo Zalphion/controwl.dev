@@ -14,31 +14,42 @@
    */
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
+  function setMobileNavOpen(open) {
+    document.body.classList.toggle('mobile-nav-active', open);
+    if (mobileNavToggleBtn) {
+      mobileNavToggleBtn.classList.toggle('bi-list', !open);
+      mobileNavToggleBtn.classList.toggle('bi-x', open);
+      mobileNavToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
   }
+
+  function mobileNavToogle() {
+    const isOpen = document.body.classList.contains('mobile-nav-active');
+    setMobileNavOpen(!isOpen);
+  }
+
   if (mobileNavToggleBtn) {
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
-    mobileNavToggleBtn.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        mobileNavToogle();
-      }
-    });
   }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.body.classList.contains('mobile-nav-active')) {
+      setMobileNavOpen(false);
+      if (mobileNavToggleBtn) {
+        mobileNavToggleBtn.focus();
+      }
+    }
+  });
 
   /**
    * Hide mobile nav on same-page/hash links
    */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active') && !navmenu.classList.contains('toggle-dropdown')) {
-        mobileNavToogle();
+  document.querySelectorAll('.navmenu a').forEach(navmenulink => {
+    navmenulink.addEventListener('click', () => {
+      if (document.body.classList.contains('mobile-nav-active') && !navmenulink.classList.contains('toggle-dropdown')) {
+        setMobileNavOpen(false);
       }
     });
-
   });
 
   /**
@@ -69,21 +80,5 @@
         }, 100);
       }
     }
-  });
-
-
-  // close mobile nav menu on click
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-  navmenulinks.forEach(navmenulink => {
-    navmenulink.addEventListener('click', () => {
-      if (document.body.classList.contains('mobile-nav-active')) {
-        document.body.classList.remove('mobile-nav-active');
-        const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
-        if (mobileNavToggle) {
-          mobileNavToggle.classList.toggle('bi-list');
-          mobileNavToggle.classList.toggle('bi-x');
-        }
-      }
-    });
   });
 })();

@@ -124,6 +124,14 @@
     margin-right: 10px;
     cursor: pointer;
     transition: color 0.3s;
+    background: transparent;
+    border: 0;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .navmenu {

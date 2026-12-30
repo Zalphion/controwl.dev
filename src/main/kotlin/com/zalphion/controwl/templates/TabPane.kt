@@ -3,6 +3,8 @@ package com.zalphion.controwl.templates
 import com.zalphion.controwl.lib.HtmlAriaRole
 import com.zalphion.controwl.lib.alpineClasses
 import com.zalphion.controwl.lib.alpineOnClick
+import com.zalphion.controwl.lib.ariaControls
+import com.zalphion.controwl.lib.ariaLabelledBy
 import com.zalphion.controwl.lib.ariaRole
 import com.zalphion.controwl.lib.xCloak
 import com.zalphion.controwl.lib.xData
@@ -11,6 +13,7 @@ import kotlinx.html.FlowContent
 import kotlinx.html.HtmlTagMarker
 import kotlinx.html.SPAN
 import kotlinx.html.div
+import kotlinx.html.id
 import kotlinx.html.li
 import kotlinx.html.ul
 
@@ -67,6 +70,10 @@ fun FlowContent.tabPane(block: TabPaneBuilder.() -> Unit) = div("row g-4") {
                             iconClass = tab.iconClass,
                             selectedExpression = "selected === '${tab.id}'"
                         ) {
+                            id = "tab-${tab.id}"
+                            ariaRole = HtmlAriaRole.Tab
+                            attributes[":aria-selected"] = "(selected === '${tab.id}').toString()"
+                            ariaControls = "panel-${tab.id}"
                             alpineOnClick("selected = '${tab.id}'")
                         }
                     }
@@ -79,6 +86,11 @@ fun FlowContent.tabPane(block: TabPaneBuilder.() -> Unit) = div("row g-4") {
         div("tab-content") {
             for (tab in builder.tabs) {
                 panelCard(tab.title) {
+                    card {
+                        id = "panel-${tab.id}"
+                        ariaRole = HtmlAriaRole.TabPanel
+                        ariaLabelledBy = "tab-${tab.id}"
+                    }
                     showExpression("selected === '${tab.id}'")
                     if (tab.id != defaultTabId) {
                         card { xCloak() } // prevent visual jump on page load for non-default panel

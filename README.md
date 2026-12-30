@@ -17,9 +17,21 @@ These are injected by Gradle into the distribution package at build time.
 
 ## TODO
 
+### Important
+
+- make ico and png files for clients not supporting svgs
+  - give them a solid white fill
+- self-host google fonts
+  - can be trimmed
+
+### Pre-Launch
+
 - Showcase Video
 - Switch to Paddle Production Endpoint
 - Finish remaining launch SDKs
+
+## Post-Launch
+
 - replace remainder of document js with alpine
 - Compile bootstrap with custom theme (eliminate remainder of landia styles)
 

@@ -6,6 +6,7 @@ import com.zalphion.controwl.paddle.PaddleProduct
 import com.zalphion.controwl.paddle.PriceId
 import com.zalphion.controwl.paddle.PricePreviewData
 import com.zalphion.controwl.pages.Page
+import com.zalphion.controwl.pages.notFoundPage
 import com.zalphion.controwl.pages.privacyPage
 import com.zalphion.controwl.pages.termsPage
 import com.zalphion.controwl.pages.mainPage
@@ -68,8 +69,9 @@ fun main(args: Array<String>) {
         addAll(paddleClient.previewPrices("USD", get {it.usd}))
     }
 
-    val htmlPages = listOf(mainPage(paddleConfig, prices), termsPage(), privacyPage())
-    val siteMapPage = siteMapPage(siteUri, htmlPages)
+    val indexablePages = listOf(mainPage(paddleConfig, prices), termsPage(), privacyPage())
+    val htmlPages = indexablePages + notFoundPage()
+    val siteMapPage = siteMapPage(siteUri, indexablePages)
     val robotsPage = robotsPage(siteUri, siteMapPage)
 
     fun Page.write() = siteDir.resolve(path.trimStart('/')).writeText(render(siteUri))

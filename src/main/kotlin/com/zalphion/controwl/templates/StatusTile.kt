@@ -1,5 +1,6 @@
 package com.zalphion.controwl.templates
 
+import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.model.BadgeData
 import kotlinx.html.*
 
@@ -9,11 +10,13 @@ fun FlowContent.statusTile(
     badge: BadgeData? = null
 ) = div("status-tile") {
     img(classes = "tile-icon", src = iconUrl) {
-        height = "32px"
-        alt = title
+        width = "32"
+        height = "32"
+        alt = ""
+        ariaHidden = true
     }
     div("tile-content") {
-        h4 { +title }
+        h3 { +title }
         badge?.render(this)
     }
 }

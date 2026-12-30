@@ -10,11 +10,19 @@ section,
   overflow: clip;
 }
 
+.legal-section {
+  padding-top: 110px;
+}
+
 @media (max-width: 1199px) {
 
   section,
   .section {
     scroll-margin-top: 66px;
+  }
+
+  .legal-section {
+    padding-top: 90px;
   }
 }
 

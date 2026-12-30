@@ -1,5 +1,6 @@
 package com.zalphion.controwl.pages
 
+import com.zalphion.controwl.DESCRIPTION
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
 import com.zalphion.controwl.model.LinkData
@@ -25,14 +26,17 @@ private val SECTION_FAQ = SectionId("faq")
 private val SECTION_REGULATORY = SectionId("regulatory")
 
 fun mainPage(paddleConfig: PaddleConfig, prices: Collection<LineItemDto>) = HtmlPage(
-    subTitle = "Wise Releases Behoove You",
+    subTitle = DESCRIPTION,
     path = INDEX_PATH,
     description = SEO_DESCRIPTION,
     structuredData = true,
+    customStructuredData = { siteUri ->
+        mainStructuredData(siteUri, this, paddleConfig, prices)
+    },
     links = listOf(
         LinkData("Home", SECTION_HERO.toSelector()),
         LinkData("Capabilities", SECTION_CAPABILITIES.toSelector()),
-        LinkData("SDKs", SECTION_SDKS.toSelector()),
+        LinkData("Server SDKs", SECTION_SDKS.toSelector()),
         LinkData("Pricing", SECTION_PRICING.toSelector()),
         LinkData("Comparison", SECTION_COMPARE.toSelector()),
         LinkData("FAQ", SECTION_FAQ.toSelector()),
@@ -48,7 +52,7 @@ fun mainPage(paddleConfig: PaddleConfig, prices: Collection<LineItemDto>) = Html
         capabilitiesSection()
     }
 
-    pageSection(SECTION_SDKS, "SDKs", subtitle = "Run them on your server application; evaluate locally.") {
+    pageSection(SECTION_SDKS, "Server SDKs") {
         sdkSection()
     }
 

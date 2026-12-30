@@ -5,6 +5,8 @@ import org.http4k.core.extend
 
 const val APP_NAME = "Controwl"
 const val CORPORATION_NAME = "Zalphion Systems Inc."
+const val TAGLINE = "Wise Releases Behoove You"
+const val DESCRIPTION = "Feature Flags for Developers"
 
 const val SEO_DESCRIPTION = "$APP_NAME is a Feature Flags developer tool, helping developers and product managers control " +
     "feature rollout, for safer and more targeted releases. Available with a generous free tier in the cloud, or self-hosted."

@@ -4,21 +4,24 @@ import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
 import com.zalphion.controwl.FAVICON_URI
 import com.zalphion.controwl.MASCOT_URI
+import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.templates.capabilityCard
 import kotlinx.html.*
+import org.http4k.core.Uri
+
+private const val HEADING_HEIGHT = 32
 
 fun FlowContent.compareSection() {
     div("row gy-4") {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    img(src = "/static/img/logo-configcat.svg") {
-                        height = "32px"
-                        alt = "ConfigCat"
-                    }
-                    h3("visually-hidden") {
-                        +"ConfigCat"
-                    }
+                    competitorLabel(
+                        name = "ConfigCat",
+                        uri = Uri.of("/static/img/logo-configcat.svg"),
+                        height = HEADING_HEIGHT,
+                        width = 202
+                    )
                 },
                 freePlan = "Generous, but subject to a 2 environment limit",
                 pricing = "Mostly flat and very affordable.  Watch out for usage and application limits",
@@ -31,13 +34,12 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    img(src = "/static/img/logo-launch-darkly.svg") {
-                        height = "32px"
-                        alt = "LaunchDarkly"
-                    }
-                    h3("visually-hidden") {
-                        +"LaunchDarkly"
-                    }
+                    competitorLabel(
+                        name = "LaunchDarkly",
+                        uri = Uri.of("/static/img/logo-launch-darkly.svg"),
+                        width = 207,
+                        height = HEADING_HEIGHT,
+                    )
                 },
                 freePlan = "Hamstrung by the client limit; maximum 5 across all environments and developers",
                 pricing = "Cheap to get started, but scales heavily with instances and end-users",
@@ -52,13 +54,12 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    img(src = "/static/img/logo-unleash.svg") {
-                        height = "32px"
-                        alt = "Unleash"
-                    }
-                    h3("visually-hidden") {
-                        +"Unleash"
-                    }
+                    competitorLabel(
+                        name = "Unleash",
+                        uri = Uri.of("/static/img/logo-unleash.svg"),
+                        height = HEADING_HEIGHT,
+                        width = 112
+                    )
                 },
                 freePlan = "Great, unless you need more than a single application and 2 environments",
                 pricing = "Pay per seat.  Can get expensive for wide teams and encourages account sharing",
@@ -70,15 +71,19 @@ fun FlowContent.compareSection() {
         }
         div("col-lg-6 compare-featured") {
             img(src = MASCOT_URI.toString(), classes = "compare-mascot d-none d-md-block") {
-                attributes["aria-hidden"] = "true"
-                alt = "mascot"
+                width = "200"
+                height = "200"
+                ariaHidden = true
+                alt = ""
             }
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
                         img(src = FAVICON_URI.toString()) {
-                            height = "32px"
-                            alt = APP_NAME
+                            width = "32"
+                            height = "32"
+                            alt = ""
+                            ariaHidden = true
                         }
                         h3("mb-0") {
                             +APP_NAME
@@ -88,7 +93,7 @@ fun FlowContent.compareSection() {
                 freePlan = "Limited flags, but no classification limits that might block testing",
                 pricing = "Completely flat and affordable pricing",
                 selfHosted = "Available at any tier, plus unlimited audit log retention",
-                sdks = "Major Server-side platforms",
+                sdks = "Major server-side platforms",
                 action = {
                     a(classes = "btn btn-primary") {
                         target = "_blank"
@@ -145,3 +150,23 @@ private fun FlowContent.competitorCard(
     },
     action = action
 )
+
+private fun FlowContent.competitorLabel(
+    name: String,
+    uri: Uri,
+    height: Int,
+    width: Int? = null, // TODO consider deriving at build time
+) {
+    img(src = uri.toString()) {
+        if (width != null) {
+            this.width = width.toString()
+        }
+        this.height = height.toString()
+        alt = ""
+        ariaHidden = true
+    }
+    // Don't use image alt text because the images need to function as headings in the accessibility tree
+    h3("visually-hidden") {
+        +name
+    }
+}

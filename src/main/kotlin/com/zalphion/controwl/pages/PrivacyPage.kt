@@ -11,9 +11,9 @@ fun privacyPage() = HtmlPage(
     subTitle = "Privacy Policy",
     links = emptyList(),
     description = "Privacy Policy explaining how $CORPORATION_NAME collects, uses, and protects your information when using ${APP_NAME}.",
-    structuredData = false
+    structuredData = true
 ) {
-    section("section") {
+    section("section legal-section") {
         div("container") {
             markdownDocument("com/zalphion/controwl/privacy.md")
         }

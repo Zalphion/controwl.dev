@@ -11,9 +11,9 @@ fun termsPage() = HtmlPage(
     links = emptyList(),
     path = "/terms.html",
     description = "Terms of Service governing your use of $APP_NAME feature flag management, operated by $CORPORATION_NAME",
-    structuredData = false
+    structuredData = true
 ) {
-    section("section") {
+    section("section legal-section") {
         div("container") {
             markdownDocument("com/zalphion/controwl/terms.md")
         }

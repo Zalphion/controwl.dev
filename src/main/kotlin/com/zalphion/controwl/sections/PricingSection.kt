@@ -17,7 +17,7 @@ import com.zalphion.controwl.paddle.ProductId
 import kotlinx.html.*
 import org.http4k.format.Moshi
 
-private const val FLAG_HOSTED = "hosted"
+private const val FLAG_SELF_HOSTED = "selfHosted"
 
 fun FlowContent.pricingSection(
     config: PaddleConfig,
@@ -31,7 +31,7 @@ fun FlowContent.pricingSection(
     }.toMap()
 
     xData = """{
-        hosted: false,
+        $FLAG_SELF_HOSTED: false,
         currencyCode: '$defaultCurrencyCode',
         data: ${Moshi.asFormatString(data)}
     }"""
@@ -39,19 +39,19 @@ fun FlowContent.pricingSection(
     div("row gy-4 justify-content-center") {
         div("col-auto price-toggle d-inline-flex align-items-center gap-3") {
             span {
-                alpineClasses("active" to "!$FLAG_HOSTED")
+                alpineClasses("active" to "!$FLAG_SELF_HOSTED")
                 +"Cloud"
             }
             label("switch m-0") {
                 input(InputType.checkBox) {
                     ariaLabel = "Edition"
-                    xModel = FLAG_HOSTED
+                    xModel = FLAG_SELF_HOSTED
                 }
                 span("slider")
             }
             span {
-                alpineClasses("active" to FLAG_HOSTED)
-                +"Hosted"
+                alpineClasses("active" to FLAG_SELF_HOSTED)
+                +"Self-Hosted"
             }
         }
 
@@ -63,26 +63,31 @@ fun FlowContent.pricingSection(
                     "EUR" to "EUR",
                     "GBP" to "GBP",
                     "USD" to "USD"
-                ), selectedExpression = "currencyCode"
+                ),
+                selectedExpression = "currencyCode",
+                ariaLabel = "Currency"
             )
         }
     }
 
     div("row text-center mt-3 mb-3") {
         p {
-            xShow = FLAG_HOSTED
+            xShow = FLAG_SELF_HOSTED
             xCloak()
             +"Host on your own network. Take full control of access and availability."
         }
         p {
-            xShow = "!$FLAG_HOSTED"
+            xShow = "!$FLAG_SELF_HOSTED"
             +"Let us do the heavy lifting for you. Simple and efficient."
         }
     }
 
     div("row g-3 justify-content-center") {
-        xShow = FLAG_HOSTED
+        xShow = FLAG_SELF_HOSTED
         xCloak()
+        h3("visually-hidden") {
+            +"Self-Hosted Pricing"
+        }
         price(
             name = "Free",
             description = "Yours to Keep Forever",
@@ -124,7 +129,10 @@ fun FlowContent.pricingSection(
     }
 
     div("row g-3 justify-content-center") {
-        xShow = "!$FLAG_HOSTED"
+        xShow = "!$FLAG_SELF_HOSTED"
+        h3("visually-hidden") {
+            +"Cloud Pricing"
+        }
         price(
             name = "Free",
             description = "No Credit Card Required",
@@ -185,8 +193,10 @@ private fun FlowContent.price(
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
         img(src = MASCOT_URI.toString(), classes = "price-mascot d-none d-md-block") {
-            attributes["aria-hidden"] = "true"
-            alt = "mascot"
+            width = "200"
+            height = "200"
+            attributes["n"] = "true"
+            alt = ""
         }
     }
 
@@ -211,7 +221,7 @@ private fun FlowContent.price(
                 }
                 if (productId != null) {
                     span("billing") {
-                        +"per month"
+                        +"per team, per month"
                     }
                 }
             }

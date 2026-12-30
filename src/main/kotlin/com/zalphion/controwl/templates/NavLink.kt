@@ -10,8 +10,8 @@ fun FlowContent.navLink(
     iconClass: String? = null,
     badge: BadgeData? = null,
     selectedExpression: String? = null,
-    attrs: DIV.() -> Unit = {}
-) = div("nav-link") {
+    attrs: BUTTON.() -> Unit = {}
+) = button(type = ButtonType.button, classes = "nav-link text-start") {
     if (selectedExpression != null) {
         alpineClasses("current" to selectedExpression)
     }
