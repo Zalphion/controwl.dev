@@ -60,7 +60,7 @@ class HtmlPage(
                     a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                         href = INDEX_PATH
                         img(src = FAVICON_URI.toString()) {
-                            alt = "Favicon"
+                            alt = APP_NAME
                         }
                         span("sitename") {
                             +APP_NAME

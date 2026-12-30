@@ -17,9 +17,12 @@ These are injected by Gradle into the distribution package at build time.
 
 ## TODO
 
-- Compile bootstrap with custom theme (eliminate remainder of landia styles)
-- replace remainder of document js with alpine
 - Showcase Video
+- Switch to Paddle Production Endpoint
+- Finish remaining launch SDKs
+- replace remainder of document js with alpine
+- Compile bootstrap with custom theme (eliminate remainder of landia styles)
+
 
 ## Licence
 
@@ -44,7 +47,7 @@ software.
 Forks and derivative works must not imply that they are official
 versions or endorsed by Zalphion Systems Inc.
 
-### Exclusions: Template
+### Exclusions: Styles Template
 
-The remaining portions of the original "Landia" template remain the property of BootstrapMade.com,
+The remaining portions of the original "Landia" styles remain the property of BootstrapMade.com,
 used under commercial licence.

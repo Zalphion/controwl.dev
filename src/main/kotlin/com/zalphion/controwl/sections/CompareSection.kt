@@ -78,7 +78,7 @@ fun FlowContent.compareSection() {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
                         img(src = FAVICON_URI.toString()) {
                             height = "32px"
-                            alt = "Favicon"
+                            alt = APP_NAME
                         }
                         h3("mb-0") {
                             +APP_NAME

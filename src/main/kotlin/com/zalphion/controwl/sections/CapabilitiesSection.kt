@@ -63,7 +63,7 @@ fun FlowContent.capabilitiesSection() = tabPane {
         }
         listBuilder {
             item("Limited to 4 flags and 2 properties")
-            item("No environment nor application limit")
+            item("No environment or application limit")
             item("No SDK limit")
         }
     }

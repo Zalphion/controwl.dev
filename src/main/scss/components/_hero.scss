@@ -98,7 +98,7 @@
       .play-icon {
         width: 44px;
         height: 44px;
-        background: var(--surface-color);
+        background: var(--accent-color);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -108,20 +108,18 @@
 
         i {
           font-size: 1.25rem;
-          color: var(--accent-color);
+          color: var(--default-color);
           margin-left: 3px;
         }
       }
 
       &:hover {
-        color: var(--accent-color);
-
         .play-icon {
-          background: var(--accent-color);
+          background: color-mix(in srgb, var(--accent-color), black 15%);
           transform: scale(1.1);
 
           i {
-            color: var(--contrast-color);
+            color: var(--default-color);
           }
         }
       }
