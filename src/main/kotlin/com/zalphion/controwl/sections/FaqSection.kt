@@ -85,7 +85,11 @@ fun FlowContent.faqSection() {
                 }
                 item("What happens if the Cloud Service is discontinued?") {
                     p {
-                        +"Sufficient warning will be given, and a perpetual self-hosted licence will be given to you to keep forever."
+                        +"Existing accounts will receive a free, perpetual unlock for the self-hosted edition (see our "
+                        a(href = "/terms.html") {
+                            +"Terms of Service"
+                        }
+                        +" for details)."
                     }
                 }
                 item("You're missing an SDK for my language!") {

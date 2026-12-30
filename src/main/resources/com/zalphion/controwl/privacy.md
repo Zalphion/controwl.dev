@@ -116,7 +116,7 @@ The self-hosted software does not transmit customer feature-flag data or configu
 
 We retain the self-hosted team's identifier and name for as long as the self-hosted deployment remains registered
 with our cloud service.
-Registration may be revoked at any time by either the customer or us.
+Registration may be revoked at any time by the customer, or by us in the event of a lapse in entitlements or account termination.
 When registration is revoked, we delete the associated team information and authorization tokens from our active systems,
 subject to our standard backup retention policy.
 

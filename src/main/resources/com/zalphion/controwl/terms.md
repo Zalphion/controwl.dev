@@ -172,8 +172,8 @@ Where applicable, we will provide a prorated refund for the unused portion of th
 
 If we discontinue the cloud Service entirely, we will provide at least 30 days' notice where reasonably practicable.
 
-Customers with an account at the time of discontinuation will be entitled to unlock and use the corresponding self-hosted
-edition of the Service without charge, subject to its applicable licence terms.
+Customers with an account at the time of discontinuation will be entitled to a perpetual, free unlock of the corresponding
+self-hosted edition of the Service, subject to its applicable licence terms.
 
 Following termination or discontinuation, continued access to cloud customer data is not guaranteed.
 We recommend maintaining appropriate copies of any information necessary for your operations.

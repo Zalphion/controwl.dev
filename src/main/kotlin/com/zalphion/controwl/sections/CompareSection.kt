@@ -106,6 +106,9 @@ fun FlowContent.compareSection() {
             }
         }
     }
+    p("text-center text-muted small mt-4 mb-0") {
+        +"Our take on how $APP_NAME compares to other feature flag tools — last updated December 30, 2026."
+    }
 }
 
 private fun FlowContent.competitorCard(
