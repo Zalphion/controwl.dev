@@ -3,6 +3,7 @@ package com.zalphion.controwl.pages
 import com.zalphion.controwl.DESCRIPTION
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
+import com.zalphion.controwl.components.NavMenuGetStartedButton
 import com.zalphion.controwl.lib.RasterFavicon
 import com.zalphion.controwl.model.LinkData
 import com.zalphion.controwl.paddle.PaddleConfig
@@ -38,6 +39,7 @@ fun mainPage(
     appleTouchIcon = appleTouchIcon,
     rasterFavicons = rasterFavicons,
     structuredData = { page, siteUri -> mainStructuredData(siteUri, page, paddleConfig, prices) },
+    navMenuGetStartedButton = NavMenuGetStartedButton.CloudLogin::render,
     links = listOf(
         LinkData("Home", SECTION_HERO.toSelector()),
         LinkData("Capabilities", SECTION_CAPABILITIES.toSelector()),

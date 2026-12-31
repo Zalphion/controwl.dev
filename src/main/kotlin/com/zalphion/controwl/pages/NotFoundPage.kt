@@ -3,6 +3,7 @@ package com.zalphion.controwl.pages
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.ICON_URI
+import com.zalphion.controwl.components.NavMenuGetStartedButton
 import com.zalphion.controwl.lib.RasterFavicon
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.templates.buildButton
@@ -16,6 +17,7 @@ fun notFoundPage(appleTouchIcon: RasterFavicon, rasterFavicons: Collection<Raste
     rasterFavicons = rasterFavicons,
     description = "The requested page could not be found on $APP_NAME.",
     structuredData = { _, _ -> null },
+    navMenuGetStartedButton = NavMenuGetStartedButton.BackToHome::render,
     noIndex = true
 ) {
     section("section legal-section") {

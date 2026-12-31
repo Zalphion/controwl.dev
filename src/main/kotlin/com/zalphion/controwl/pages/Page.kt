@@ -1,7 +1,6 @@
 package com.zalphion.controwl.pages
 
 import com.zalphion.controwl.APP_NAME
-import com.zalphion.controwl.APP_URI
 import com.zalphion.controwl.CORPORATION_NAME
 import com.zalphion.controwl.LOGO_URI
 import com.zalphion.controwl.INDEX_PATH
@@ -49,6 +48,7 @@ class HtmlPage(
     val appleTouchIcon: RasterFavicon,
     val subTitle: String? = null,
     val noIndex: Boolean = false,
+    val navMenuGetStartedButton: A.() -> Unit,
     val renderBody: FlowContent.() -> Unit
 ): Page {
     val titleText get() = if (subTitle != null) "$APP_NAME - $subTitle" else APP_NAME
@@ -99,11 +99,7 @@ class HtmlPage(
                         }
                     }
 
-                    // TODO make configurable.  Other pages will want to go back home instead
-                    a(classes = "btn-getstarted") {
-                        href = APP_URI
-                        +"Cloud Login"
-                    }
+                    a(block = navMenuGetStartedButton)
                 }
             }
 
