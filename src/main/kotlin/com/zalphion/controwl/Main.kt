@@ -8,6 +8,7 @@ import com.zalphion.controwl.paddle.*
 import com.zalphion.controwl.pages.*
 import org.http4k.core.ContentType
 import org.http4k.core.Uri
+import java.awt.Color
 import java.awt.Dimension
 import java.io.File
 import javax.imageio.ImageIO
@@ -138,7 +139,7 @@ private fun rasterizeFavicons(source: File, targetDir: File) = buildList {
 
 private fun rasterizeAppleTouchIcon(source: File, targetDir: File, size: Int = 180): RasterFavicon {
     val fileName = "apple-touch-icon.png"
-    val icon = rasterizeSvg(source, Dimension(size, size))
+    val icon = rasterizeSvg(source, Dimension(size, size), Color.WHITE)
     require(ImageIO.write(icon, "png", targetDir.resolve(fileName)))
     return RasterFavicon(fileName, ContentType.IMAGE_PNG, size)
 }

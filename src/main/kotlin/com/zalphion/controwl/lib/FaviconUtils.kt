@@ -2,6 +2,8 @@ package com.zalphion.controwl.lib
 
 import com.twelvemonkeys.image.ImageUtil
 import org.http4k.core.ContentType
+import java.awt.AlphaComposite
+import java.awt.Color
 import java.awt.Dimension
 import java.awt.image.BufferedImage
 import java.io.File
@@ -14,8 +16,8 @@ data class RasterFavicon(val fileName: String, val contentType: ContentType, val
 val ContentType.Companion.IMAGE_SVG get() = ContentType("image/svg+xml")
 val ContentType.Companion.IMAGE_ICO get() = ContentType("image/x-icon")
 
-fun rasterizeSvg(file: File, dimensions: Dimension? = null): BufferedImage {
-    ImageIO.createImageInputStream(file).use { input ->
+fun rasterizeSvg(file: File, dimensions: Dimension? = null, backgroundColor: Color? = null): BufferedImage {
+    val image = ImageIO.createImageInputStream(file).use { input ->
         val reader = ImageIO.getImageReaders(input).asSequence().first()
         try {
             reader.input = input
@@ -24,11 +26,24 @@ fun rasterizeSvg(file: File, dimensions: Dimension? = null): BufferedImage {
                     setSourceRenderSize(dimensions)
                 }
             }
-            return reader.read(0, param)
+            reader.read(0, param)
         } finally {
             reader.dispose()
         }
     }
+
+    if (backgroundColor != null) {
+        val g = image.createGraphics()
+        try {
+            g.composite = AlphaComposite.DstOver
+            g.color = backgroundColor
+            g.fillRect(0, 0, image.width, image.height)
+        } finally {
+            g.dispose()
+        }
+    }
+
+    return image
 }
 
 fun saveIco(image: BufferedImage, target: File) {
