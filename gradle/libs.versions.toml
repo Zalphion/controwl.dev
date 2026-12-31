@@ -1,5 +1,6 @@
 [versions]
 http4k = "6.61.0.0"
+google-fonts = "6.0.1"
 
 [plugins]
 catalog-update = "nl.littlerobots.version-catalog-update:1.1.3"
@@ -14,3 +15,6 @@ kotlinx-html = "org.jetbrains.kotlinx:kotlinx-html-jvm:0.12.0"
 webjars-alpinejs = "org.webjars.npm:alpinejs:3.17.6"
 webjars-boostrap-icons = "org.webjars.npm:bootstrap-icons:1.13.2"
 webjars-bootstrap = "org.webjars.npm:bootstrap:5.3.9"
+webjars-font-roboto = { module = "org.webjars.npm:fontsource-variable__roboto", version.ref = "google-fonts" }
+webjars-font-montseratt = { module = "org.webjars.npm:fontsource-variable__montserrat", version.ref = "google-fonts" }
+webjars-font-rubik = { module = "org.webjars.npm:fontsource-variable__rubik", version.ref = "google-fonts" }

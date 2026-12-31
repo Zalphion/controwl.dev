@@ -1,9 +1,10 @@
 import com.sass_lang.embedded_protocol.OutputStyle
+import com.zalphion.controwl.extractWebJar
 import com.zalphion.controwl.loadSvg
 import com.zalphion.controwl.saveSvg
+import com.zalphion.controwl.startDevelopmentServer
 import com.zalphion.controwl.stripMetadata
 import io.freefair.gradle.plugins.sass.SassCompile
-import java.io.File
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -21,9 +22,8 @@ dependencies {
     implementation(libs.http4k.format.moshi)
     implementation(libs.http4k.format.jackson.xml)
 
-    runtimeOnly(libs.webjars.alpinejs)
-    runtimeOnly(libs.webjars.bootstrap)
-    runtimeOnly(libs.webjars.boostrap.icons)
+    runtimeOnly(libs.webjars.font.rubik)
+    runtimeOnly(libs.webjars.font.montseratt)
 }
 
 val siteDir = layout.buildDirectory.dir("site")
@@ -45,13 +45,6 @@ val html = tasks.register<JavaExec>("html") {
     inputs.files(sourceSets.main.get().allSource)
     outputs.dir(siteDir)
 }
-
-data class WebjarRule(
-    val artifactName: String,
-    val targetSubDir: String = artifactName,
-    val sourceSubDir: String = "",
-    val includePattern: String = "**/*"
-)
 
 val scss = tasks.register<SassCompile>("scss") {
     group = "site"
@@ -83,11 +76,6 @@ val generateControwlIcons = tasks.register<DefaultTask>("generateControwlIcons")
     }
 }
 
-val webjarRules = listOf(
-    WebjarRule(artifactName = "alpinejs", sourceSubDir = "dist"),
-    WebjarRule(artifactName = "bootstrap", sourceSubDir = "dist"),
-    WebjarRule(artifactName = "bootstrap-icons")
-)
 
 val static = tasks.register<Sync>("static") {
     group = "site"
@@ -107,27 +95,21 @@ val static = tasks.register<Sync>("static") {
         into("js")
     }
 
-    // webjars
-    for (rule in webjarRules) {
-        from(configurations.runtimeClasspath.map { cp ->
-            cp.filter { it.name.startsWith(rule.artifactName) && it.name.endsWith(".jar") }.map { zipTree(it) }
-        }) {
-            val subPathPrefix = if (rule.sourceSubDir.isNotEmpty()) "${rule.sourceSubDir}/" else ""
-            val fullInclude = "META-INF/resources/webjars/${rule.artifactName}/*/$subPathPrefix${rule.includePattern}"
-            val regex = Regex("^META-INF/resources/webjars/${Regex.escape(rule.artifactName)}/[^/]+/$subPathPrefix(.*)$")
+    val webjars = configurations.detachedConfiguration(
+        dependencies.create(libs.webjars.alpinejs.get()),
+        dependencies.create(libs.webjars.bootstrap.get()),
+        dependencies.create(libs.webjars.boostrap.icons.get()),
+        dependencies.create(libs.webjars.font.montseratt.get()),
+        dependencies.create(libs.webjars.font.rubik.get()),
+        dependencies.create(libs.webjars.font.roboto.get())
+    )
 
-            include(fullInclude)
-            eachFile {
-                val match = regex.matchEntire(path)
-                if (match != null) {
-                    path = "${rule.targetSubDir}/${match.groupValues[1]}"
-                } else {
-                    exclude()
-                }
-            }
-            includeEmptyDirs = false
-        }
-    }
+    extractWebJar(webjars, "alpinejs", sourceSubDir = "dist")
+    extractWebJar(webjars, "bootstrap", sourceSubDir = "dist")
+    extractWebJar(webjars, "bootstrap-icons")
+    extractWebJar(webjars, libs.webjars.font.montseratt.get().name, targetSubDir = "fonts/montseratt", includePatterns = arrayOf("index.css", "files/*-normal.woff2"))
+    extractWebJar(webjars, libs.webjars.font.rubik.get().name, targetSubDir = "fonts/rubik", includePatterns = arrayOf("index.css", "files/*-normal.woff2"))
+    extractWebJar(webjars, libs.webjars.font.roboto.get().name, targetSubDir = "fonts/roboto", includePatterns = arrayOf("index.css", "files/*-normal.woff2"))
 
     into(siteDir.map { it.dir("static") })
 }
@@ -145,13 +127,7 @@ val serve = tasks.register<Exec>("serve") {
     val port = 8080
 
     doFirst {
-        val binDir = javaToolchains.launcherFor(java.toolchain).get()
-            .metadata.installationPath.dir("bin").asFile
-
-        val isWindows = System.getProperty("os.name").lowercase().contains("win")
-        val jwebserver = File(binDir, "jwebserver${if (isWindows) ".exe" else ""}")
-
-        commandLine(jwebserver.absolutePath, "-p", port)
+        startDevelopmentServer(port)
     }
 }
 
