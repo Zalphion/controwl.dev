@@ -26,7 +26,14 @@ fun FlowContent.faqSection() {
                         +" The free tier has no time limit and no missing capabilities."
                     }
                 }
-                item("The app doesn't satisfy an important requirement of mine!") {
+                item("Why does $APP_NAME exist?") {
+                    p {
+                        +"I could never find a a Feature Flag provider that gave me everything I wanted:"
+                        +" good variant support, easy to navigate, self-hostable, and cost-effective."
+                        +" So I built $APP_NAME to be the system I always wished I could have."
+                    }
+                }
+                item("$APP_NAME doesn't satisfy an important requirement of mine!") {
                     p {
                         +"Check out the "
                         a(href = serverViewUri("MDQ6VmlldzM5MjYw")) {

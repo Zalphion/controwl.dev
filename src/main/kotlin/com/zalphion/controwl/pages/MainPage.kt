@@ -3,8 +3,7 @@ package com.zalphion.controwl.pages
 import com.zalphion.controwl.DESCRIPTION
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
-import com.zalphion.controwl.components.NavMenuGetStartedButton
-import com.zalphion.controwl.lib.RasterFavicon
+import com.zalphion.controwl.templates.NavMenuGetStartedButton
 import com.zalphion.controwl.model.LinkData
 import com.zalphion.controwl.paddle.PaddleConfig
 import com.zalphion.controwl.model.SectionId
@@ -28,17 +27,13 @@ private val SECTION_FAQ = SectionId("faq")
 private val SECTION_REGULATORY = SectionId("regulatory")
 
 fun mainPage(
-    appleTouchIcon: RasterFavicon,
-    rasterFavicons: Collection<RasterFavicon>,
     paddleConfig: PaddleConfig,
     prices: Collection<LineItemDto>
 ) = HtmlPage(
     subTitle = DESCRIPTION,
     path = INDEX_PATH,
     description = SEO_DESCRIPTION,
-    appleTouchIcon = appleTouchIcon,
-    rasterFavicons = rasterFavicons,
-    structuredData = { page, siteUri -> mainStructuredData(siteUri, page, paddleConfig, prices) },
+    structuredData = { page, context -> mainStructuredData(context, page, paddleConfig, prices) },
     navMenuGetStartedButton = NavMenuGetStartedButton.CloudLogin::render,
     links = listOf(
         LinkData("Home", SECTION_HERO.toSelector()),
@@ -49,10 +44,10 @@ fun mainPage(
         LinkData("FAQ", SECTION_FAQ.toSelector()),
         LinkData("Regulatory", SECTION_REGULATORY.toSelector()),
     )
-) {
+) { context ->
     section {
         id = SECTION_HERO.value
-        heroSection()
+        heroSection(context)
     }
 
     pageSection(SECTION_CAPABILITIES, "Capabilities") {
@@ -60,15 +55,15 @@ fun mainPage(
     }
 
     pageSection(SECTION_SDKS, "Server SDKs") {
-        sdkSection()
+        sdkSection(context)
     }
 
     pageSection(SECTION_COMPARE, "Comparison") {
-        compareSection()
+        compareSection(context)
     }
 
     pageSection(SECTION_PRICING, "Pricing") {
-        pricingSection(paddleConfig, prices)
+        pricingSection(context, paddleConfig, prices)
     }
 
     pageSection(SECTION_FAQ, "FAQ") {
@@ -76,6 +71,6 @@ fun mainPage(
     }
 
     pageSection(SECTION_REGULATORY, "Regulatory") {
-        regulatorySection()
+        regulatorySection(context)
     }
 }

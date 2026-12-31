@@ -21,10 +21,15 @@ These are injected by Gradle into the distribution package at build time.
 
 - about company/founder page
 - product screenshots in capabilities section
+- share-mark
+  - Export a 1200x630 PNG or JPEG with the Controwl name, the owl and a short product line. Point
+    og:image at it on all pages, add og:image:width, og:image:height and og:image:alt, and add
+    twitter:card="summary_large_image".
 
 ### Pre-Launch
 
 - Showcase Video
+- update product screenshots
 - Switch to Paddle Production Endpoint
 - Finish remaining launch SDKs
 

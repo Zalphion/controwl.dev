@@ -2,27 +2,23 @@ package com.zalphion.controwl.pages
 
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.INDEX_PATH
-import com.zalphion.controwl.ICON_URI
-import com.zalphion.controwl.components.NavMenuGetStartedButton
-import com.zalphion.controwl.lib.RasterFavicon
+import com.zalphion.controwl.templates.NavMenuGetStartedButton
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.templates.buildButton
 import kotlinx.html.*
 
-fun notFoundPage(appleTouchIcon: RasterFavicon, rasterFavicons: Collection<RasterFavicon>) = HtmlPage(
+fun notFoundPage() = HtmlPage(
     path = "/404.html",
     subTitle = "Page Not Found",
     links = emptyList(),
-    appleTouchIcon = appleTouchIcon,
-    rasterFavicons = rasterFavicons,
     description = "The requested page could not be found on $APP_NAME.",
     structuredData = { _, _ -> null },
     navMenuGetStartedButton = NavMenuGetStartedButton.BackToHome::render,
     noIndex = true
-) {
+) { context ->
     section("section legal-section") {
         div("container text-center py-5") {
-            img(src = ICON_URI.toString(), alt = "", classes = "mb-4") {
+            img(src = context.iconControwl.uri.toString(), alt = "", classes = "mb-4") {
                 width = "160"
                 height = "160"
                 ariaHidden = true

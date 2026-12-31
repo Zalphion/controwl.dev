@@ -1,11 +1,11 @@
 package com.zalphion.controwl.sections
 
-import com.zalphion.controwl.imageUri
 import com.zalphion.controwl.lib.cssStyle
+import com.zalphion.controwl.pages.PageContext
 import com.zalphion.controwl.templates.statusTile
 import kotlinx.html.*
 
-fun FlowContent.sdkSection() {
+fun FlowContent.sdkSection(context: PageContext) {
     div {
         style = cssStyle(
             "display" to "grid",
@@ -15,15 +15,15 @@ fun FlowContent.sdkSection() {
 
         a(href = "https://github.com/Zalphion/Controwl-sdk-jvm") {
             target = "_blank"
-            statusTile("Kotlin / Java (JVM)", imageUri("icon-kotlin.svg"))
+            statusTile("Kotlin / Java (JVM)", context.iconKotlin)
         }
         a(href = "https://github.com/Zalphion/Controwl-sdk-python") {
             target = "_blank"
-            statusTile("Python", imageUri("icon-python.svg"))
+            statusTile("Python", context.iconPython)
         }
         a(href = "https://github.com/Zalphion/Controwl-sdk-go") {
             target = "_blank"
-            statusTile("Go", imageUri("icon-go.svg"))
+            statusTile("Go", context.iconGo)
         }
 //        statusTile(
 //            title = "TypeScript / JavaScript (Node)",

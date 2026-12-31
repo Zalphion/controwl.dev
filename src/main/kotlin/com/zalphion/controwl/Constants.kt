@@ -13,11 +13,9 @@ const val SEO_DESCRIPTION = "$APP_NAME is a Feature Flags developer tool, helpin
 
 const val APP_URI = "https://app.controwl.dev"
 const val INDEX_PATH = "/index.html"
-
-fun imageUri(path: String) = Uri.of("/static/img/$path")
-val LOGO_URI = imageUri("logo-controwl.svg")
-val ICON_URI = imageUri("icon-controwl.svg")
-val ICON_ZALPHION_URI = imageUri("icon-zalphion.png")
+const val ABOUT_PATH = "/about.html"
+const val TERMS_PATH = "/terms.html"
+const val PRIVACY_PATH = "/privacy.html"
 
 private val URI_REPO_SERVER = Uri.of("https://github.com/Zalphion/Controwl-Server")
 fun serverIssueUri(number: Int) = URI_REPO_SERVER.extend(Uri.of("issues/$number")).toString()

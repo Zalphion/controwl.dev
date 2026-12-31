@@ -3,12 +3,10 @@ package com.zalphion.controwl.pages
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
 import com.zalphion.controwl.CORPORATION_NAME
-import com.zalphion.controwl.ICON_ZALPHION_URI
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
 import com.zalphion.controwl.paddle.LineItemDto
 import com.zalphion.controwl.paddle.PaddleConfig
-import org.http4k.core.Uri
 import org.http4k.core.extend
 import org.http4k.format.MoshiArray
 import org.http4k.format.MoshiInteger
@@ -17,11 +15,13 @@ import org.http4k.format.MoshiObject
 import org.http4k.format.MoshiString
 
 fun mainStructuredData(
-    siteUri: Uri,
+    context: PageContext,
     page: HtmlPage,
     paddleConfig: PaddleConfig,
     prices: Collection<LineItemDto>
 ): MoshiNode {
+    val siteUri = context.siteUri
+
     fun eurPrice(productId: String): String {
         val raw = prices.firstOrNull {
             it.price.product_id == productId && it.price.unit_price.currency_code == "EUR"
@@ -74,8 +74,8 @@ fun mainStructuredData(
     return MoshiObject(
         "@context" to MoshiString("https://schema.org"),
         "@graph" to MoshiArray(
-            organizationNode(siteUri),
-            webSiteNode(siteUri),
+            organizationNode(context),
+            webSiteNode(context),
             MoshiObject(
                 "@type" to MoshiString("WebPage"),
                 "@id" to MoshiString(siteUri.path(page.path).fragment("webpage").toString()),
@@ -109,15 +109,16 @@ fun mainStructuredData(
     )
 }
 
-fun minimalStructuredData(page: HtmlPage, siteUri: Uri): MoshiNode {
+fun minimalStructuredData(page: HtmlPage, context: PageContext): MoshiNode {
+    val siteUri = context.siteUri
     val pageUrl = siteUri.path(page.path).toString()
     val homeUrl = siteUri.path(INDEX_PATH).toString()
 
     return MoshiObject(
         "@context" to MoshiString("https://schema.org"),
         "@graph" to MoshiArray(
-            organizationNode(siteUri),
-            webSiteNode(siteUri),
+            organizationNode(context),
+            webSiteNode(context),
             MoshiObject(
                 "@type" to MoshiString("WebPage"),
                 "@id" to MoshiString(siteUri.path(page.path).fragment("webpage").toString()),
@@ -174,23 +175,23 @@ private val FEATURE_LIST = listOf(
     "Server-side local evaluation SDKs"
 )
 
-private fun organizationNode(siteUri: Uri) = MoshiObject(
+private fun organizationNode(context: PageContext) = MoshiObject(
     "@type" to MoshiString("Organization"),
-    "@id" to MoshiString(siteUri.path("/").fragment("organization").toString()),
+    "@id" to MoshiString(context.siteUri.path("/").fragment("organization").toString()),
     "name" to MoshiString("Zalphion"),
     "legalName" to MoshiString(CORPORATION_NAME),
-    "url" to MoshiString(siteUri.path(INDEX_PATH).toString()),
+    "url" to MoshiString(context.siteUri.path(INDEX_PATH).toString()),
     "sameAs" to MoshiArray(MoshiString("https://github.com/Zalphion")),
-    "logo" to MoshiString(siteUri.extend(ICON_ZALPHION_URI).toString()),
+    "logo" to MoshiString(context.siteUri.extend(context.iconZalphion.uri).toString()),
     "description" to MoshiString("Zalphion builds software focused on precision and long-term stability. We prioritize architectural integrity and maintainability over short-term trends.")
 )
 
-private fun webSiteNode(siteUri: Uri) = MoshiObject(
+private fun webSiteNode(context: PageContext) = MoshiObject(
     "@type" to MoshiString("WebSite"),
-    "@id" to MoshiString(siteUri.path("/").fragment("website").toString()),
+    "@id" to MoshiString(context.siteUri.path("/").fragment("website").toString()),
     "name" to MoshiString(APP_NAME),
-    "url" to MoshiString(siteUri.path(INDEX_PATH).toString()),
+    "url" to MoshiString(context.siteUri.path(INDEX_PATH).toString()),
     "publisher" to MoshiObject(
-        "@id" to MoshiString(siteUri.path("/").fragment("organization").toString())
+        "@id" to MoshiString(context.siteUri.path("/").fragment("organization").toString())
     )
 )

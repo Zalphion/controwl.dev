@@ -1,13 +1,13 @@
 package com.zalphion.controwl.sections
 
-import com.zalphion.controwl.imageUri
+import com.zalphion.controwl.pages.PageContext
 import com.zalphion.controwl.serverIssueUri
 import com.zalphion.controwl.templates.buildButton
 import com.zalphion.controwl.templates.listBuilder
 import com.zalphion.controwl.templates.tabPane
 import kotlinx.html.*
 
-fun FlowContent.regulatorySection() = div("row g-4") {
+fun FlowContent.regulatorySection(context: PageContext) = div("row g-4") {
     tabPane {
         tab(
             id = "noslop",
@@ -16,8 +16,8 @@ fun FlowContent.regulatorySection() = div("row g-4") {
             badge = {
                 a(href = "https://brainmade.org") {
                     target = "_blank"
-                    img(src = imageUri("logo-brainmade.svg").toString()) {
-                        width = "102"
+                    img(src = context.logoBrainMade.uri.toString()) {
+                        width = context.logoBrainMade.forHeight(32).toString()
                         height = "32"
                         alt = "BrainMade"
                     }

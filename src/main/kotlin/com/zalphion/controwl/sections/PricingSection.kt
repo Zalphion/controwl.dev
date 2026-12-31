@@ -1,9 +1,9 @@
 package com.zalphion.controwl.sections
 
 import com.zalphion.controwl.APP_URI
-import com.zalphion.controwl.ICON_URI
-import com.zalphion.controwl.components.bsSelect
+import com.zalphion.controwl.templates.bsSelect
 import com.zalphion.controwl.lib.alpineClasses
+import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.lib.ariaLabel
 import com.zalphion.controwl.lib.xCloak
 import com.zalphion.controwl.lib.xData
@@ -14,12 +14,14 @@ import com.zalphion.controwl.lib.xText
 import com.zalphion.controwl.paddle.CurrencyCode
 import com.zalphion.controwl.paddle.LineItemDto
 import com.zalphion.controwl.paddle.ProductId
+import com.zalphion.controwl.pages.PageContext
 import kotlinx.html.*
 import org.http4k.format.Moshi
 
 private const val FLAG_SELF_HOSTED = "selfHosted"
 
 fun FlowContent.pricingSection(
+    context: PageContext,
     config: PaddleConfig,
     items: Collection<LineItemDto>,
     defaultCurrencyCode: CurrencyCode = "EUR"
@@ -89,6 +91,7 @@ fun FlowContent.pricingSection(
             +"Self-Hosted Pricing"
         }
         price(
+            context = context,
             name = "Free",
             description = "Yours to Keep Forever",
             productId = null,
@@ -104,6 +107,7 @@ fun FlowContent.pricingSection(
             )
         )
         price(
+            context = context,
             name = "Standard",
             description = "Unlock Unlimited Access",
             productId = config.hostedStandard.id,
@@ -117,6 +121,7 @@ fun FlowContent.pricingSection(
             )
         )
         price(
+            context = context,
             name = "Ultimate",
             description = "For Larger Teams with More Requirements",
             productId = config.hostedUltimate.id,
@@ -134,6 +139,7 @@ fun FlowContent.pricingSection(
             +"Cloud Pricing"
         }
         price(
+            context = context,
             name = "Free",
             description = "No Credit Card Required",
             productId = null,
@@ -149,6 +155,7 @@ fun FlowContent.pricingSection(
             )
         )
         price(
+            context = context,
             name = "Standard",
             description = "Unlock Unlimited Access",
             productId = config.cloudStandard.id,
@@ -163,6 +170,7 @@ fun FlowContent.pricingSection(
             )
         )
         price(
+            context = context,
             name = "Ultimate",
             description = "For Larger Teams with More Requirements",
             productId = config.cloudUltimate.id,
@@ -183,6 +191,7 @@ fun FlowContent.pricingSection(
 }
 
 private fun FlowContent.price(
+    context: PageContext,
     name: String,
     description: String,
     productId: ProductId?,
@@ -192,10 +201,10 @@ private fun FlowContent.price(
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
-        img(src = ICON_URI.toString(), classes = "price-mascot d-none d-md-block") {
-            width = "200"
+        img(src = context.iconControwl.uri.toString(), classes = "price-mascot d-none d-md-block") {
+            width = context.iconControwl.forHeight(200).width.toString()
             height = "200"
-            attributes["n"] = "true"
+            ariaHidden = true
             alt = ""
             loading = ImgLoading.lazy
         }

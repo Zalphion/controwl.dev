@@ -3,15 +3,14 @@ package com.zalphion.controwl.sections
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
 import com.zalphion.controwl.DESCRIPTION
-import com.zalphion.controwl.ICON_URI
 import com.zalphion.controwl.SELF_HOSTED_DOCS_URI
 import com.zalphion.controwl.TAGLINE
-import com.zalphion.controwl.imageUri
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.lib.ariaLabel
+import com.zalphion.controwl.pages.PageContext
 import kotlinx.html.*
 
-fun SECTION.heroSection() {
+fun SECTION.heroSection(context: PageContext) {
     classes += "hero"
 
     div("hero-wrapper") {
@@ -22,9 +21,9 @@ fun SECTION.heroSection() {
                 span("text-nowrap") { // never break up the "behoove"
                     +"Beh"
                     span("visually-hidden") { +"oo" } // image alt apparently isn't good enough here
-                    img(src = imageUri("eyes.svg").toString()) {
+                    img(src = context.eyes.uri.toString()) {
                         alt = ""
-                        width = "64"
+                        width = context.eyes.forHeight(32).width.toString()
                         height = "32"
                         ariaHidden = true
                     }
@@ -64,8 +63,8 @@ fun SECTION.heroSection() {
         }
     }
 
-    img(src = ICON_URI.toString(), alt = "", classes = "hero-mascot d-none d-xl-block") {
-        width = "300"
+    img(src = context.iconControwl.uri.toString(), alt = "", classes = "hero-mascot d-none d-xl-block") {
+        width = context.iconControwl.forHeight(300).width.toString()
         height = "300"
         ariaHidden = true
     }

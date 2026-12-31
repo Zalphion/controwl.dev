@@ -2,27 +2,18 @@ package com.zalphion.controwl.sections
 
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
-import com.zalphion.controwl.LOGO_URI
-import com.zalphion.controwl.ICON_URI
-import com.zalphion.controwl.imageUri
+import com.zalphion.controwl.lib.VectorImageMeta
 import com.zalphion.controwl.lib.ariaHidden
+import com.zalphion.controwl.pages.PageContext
 import com.zalphion.controwl.templates.capabilityCard
 import kotlinx.html.*
-import org.http4k.core.Uri
 
-private const val HEADING_HEIGHT = 32
-
-fun FlowContent.compareSection() {
+fun FlowContent.compareSection(context: PageContext) {
     div("row gy-4") {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    competitorLabel(
-                        name = "ConfigCat",
-                        uri = imageUri("logo-configcat.svg"),
-                        height = HEADING_HEIGHT,
-                        width = 202
-                    )
+                    competitorLabel("ConfigCat", context.logoConfigCat)
                 },
                 freePlan = "Generous, but subject to a 2 environment limit",
                 pricing = "Mostly flat and very affordable.  Watch out for usage and application limits",
@@ -35,12 +26,7 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    competitorLabel(
-                        name = "LaunchDarkly",
-                        uri = imageUri("logo-launch-darkly.svg"),
-                        width = 207,
-                        height = HEADING_HEIGHT,
-                    )
+                    competitorLabel("LaunchDarkly", context.logoLaunchDarkly)
                 },
                 freePlan = "Hamstrung by the client limit; maximum 5 across all environments and developers",
                 pricing = "Cheap to get started, but scales heavily with instances and end-users",
@@ -55,12 +41,7 @@ fun FlowContent.compareSection() {
         div("col-lg-6") {
             competitorCard(
                 header = {
-                    competitorLabel(
-                        name = "Unleash",
-                        uri = imageUri("logo-unleash.svg"),
-                        height = HEADING_HEIGHT,
-                        width = 112
-                    )
+                    competitorLabel("Unleash", context.logoLaunchDarkly)
                 },
                 freePlan = "Great, unless you need more than a single application and 2 environments",
                 pricing = "Pay per seat.  Can get expensive for wide teams and encourages account sharing",
@@ -71,9 +52,9 @@ fun FlowContent.compareSection() {
             }
         }
         div("col-lg-6 compare-featured") {
-            img(src = ICON_URI.toString(), classes = "compare-mascot d-none d-md-block") {
+            img(src = context.iconControwl.uri.toString(), classes = "compare-mascot d-none d-md-block") {
                 width = "200"
-                height = "200"
+                height = context.iconControwl.forWidth(HEADING_HEIGHT).height.toString()
                 ariaHidden = true
                 alt = ""
                 loading = ImgLoading.lazy
@@ -81,9 +62,9 @@ fun FlowContent.compareSection() {
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img(src = LOGO_URI.toString()) {
-                            width = "32"
-                            height = "32"
+                        img(src = context.iconControwl.uri.toString()) {
+                            width = context.iconControwl.forHeight(HEADING_HEIGHT).width.toString()
+                            height = HEADING_HEIGHT.toString()
                             alt = ""
                             ariaHidden = true
                             loading = ImgLoading.lazy
@@ -157,17 +138,13 @@ private fun FlowContent.competitorCard(
     action = action
 )
 
-private fun FlowContent.competitorLabel(
-    name: String,
-    uri: Uri,
-    height: Int,
-    width: Int? = null, // TODO consider deriving at build time
-) {
-    img(src = uri.toString()) {
-        if (width != null) {
-            this.width = width.toString()
-        }
-        this.height = height.toString()
+private const val HEADING_HEIGHT = 32
+
+private fun FlowContent.competitorLabel(name: String, meta: VectorImageMeta, height: Int = HEADING_HEIGHT) {
+    val dimensions = meta.forHeight(height)
+    img(src = meta.uri.toString()) {
+        this.width = dimensions.width.toString()
+        this.height = dimensions.height.toString()
         alt = ""
         ariaHidden = true
         loading = ImgLoading.lazy

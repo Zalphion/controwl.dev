@@ -1,4 +1,4 @@
-package com.zalphion.controwl.components
+package com.zalphion.controwl.templates
 
 import com.zalphion.controwl.APP_URI
 import kotlinx.html.A
