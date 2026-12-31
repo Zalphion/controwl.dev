@@ -76,6 +76,7 @@ fun FlowContent.compareSection() {
                 height = "200"
                 ariaHidden = true
                 alt = ""
+                loading = ImgLoading.lazy
             }
             competitorCard(
                 header = {
@@ -85,6 +86,7 @@ fun FlowContent.compareSection() {
                             height = "32"
                             alt = ""
                             ariaHidden = true
+                            loading = ImgLoading.lazy
                         }
                         h3("mb-0") {
                             +APP_NAME
@@ -168,6 +170,7 @@ private fun FlowContent.competitorLabel(
         this.height = height.toString()
         alt = ""
         ariaHidden = true
+        loading = ImgLoading.lazy
     }
     // Don't use image alt text because the images need to function as headings in the accessibility tree
     h3("visually-hidden") {

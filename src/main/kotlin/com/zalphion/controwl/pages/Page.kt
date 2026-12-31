@@ -114,6 +114,7 @@ class HtmlPage(
                                 height = "24"
                                 alt = "" // irrelevant to screen readers
                                 ariaHidden = true
+                                loading = ImgLoading.lazy
                             }
                             strong {
                                 +"© ${CORPORATION_NAME.trimEnd('.')}"

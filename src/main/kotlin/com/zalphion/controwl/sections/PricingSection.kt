@@ -197,6 +197,7 @@ private fun FlowContent.price(
             height = "200"
             attributes["n"] = "true"
             alt = ""
+            loading = ImgLoading.lazy
         }
     }
 

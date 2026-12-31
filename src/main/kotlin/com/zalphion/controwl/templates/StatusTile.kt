@@ -15,6 +15,7 @@ fun FlowContent.statusTile(
         height = "32"
         alt = ""
         ariaHidden = true
+        loading = ImgLoading.lazy
     }
     div("tile-content") {
         h3 { +title }
