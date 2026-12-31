@@ -61,6 +61,8 @@ class HtmlPage(
         }
 
         body {
+            classes += "d-flex flex-column min-vh-100" // ensure footer is never above the bottom of the viewport
+
             header("header d-flex align-items-center fixed-top") {
                 div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                     a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
@@ -105,7 +107,7 @@ class HtmlPage(
                 }
             }
 
-            main(block = renderBody)
+            main("flex-grow-1", block = renderBody) // flex-grow is to help keep the footer at the bottom of the viewport
 
             footer {
                 div("row gy-3") { // wrapper required to vertically centre

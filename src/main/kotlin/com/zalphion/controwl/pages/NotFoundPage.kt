@@ -41,5 +41,3 @@ fun notFoundPage(appleTouchIcon: RasterFavicon, rasterFavicons: Collection<Raste
         }
     }
 }
-
-// TODO footer should stick to bottom
