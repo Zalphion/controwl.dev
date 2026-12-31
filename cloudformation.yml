@@ -117,7 +117,7 @@ Resources:
         Comment: Redirect bare domain to www
         Runtime: cloudfront-js-2.0
       FunctionCode: !Sub |
-        import querystring from 'querystring';
+        const querystring = require('querystring');
 
         function handler(event) {
           const request = event.request;
@@ -125,10 +125,11 @@ Resources:
               return request;
           }
         
-          const queryParams = Object.entries(request.querystring).reduce((acc, [k, v]) => {
-              acc[k] = v.multiValue ? v.multiValue.map(m => m.value) : v.value;
-              return acc;
-          }, {});
+          const queryParams = {};
+          for (const k in request.querystring) {
+              const v = request.querystring[k];
+              queryParams[k] = v.multiValue ? v.multiValue.map(m => m.value) : v.value;
+          }
           const qs = querystring.stringify(queryParams);
         
           return {
