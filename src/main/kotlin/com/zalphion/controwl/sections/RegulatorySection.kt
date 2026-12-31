@@ -1,5 +1,6 @@
 package com.zalphion.controwl.sections
 
+import com.zalphion.controwl.imageUri
 import com.zalphion.controwl.serverIssueUri
 import com.zalphion.controwl.templates.buildButton
 import com.zalphion.controwl.templates.listBuilder
@@ -15,7 +16,7 @@ fun FlowContent.regulatorySection() = div("row g-4") {
             badge = {
                 a(href = "https://brainmade.org") {
                     target = "_blank"
-                    img(src = "/static/img/logo-brainmade.svg") {
+                    img(src = imageUri("logo-brainmade.svg").toString()) {
                         width = "102"
                         height = "32"
                         alt = "BrainMade"
@@ -24,7 +25,7 @@ fun FlowContent.regulatorySection() = div("row g-4") {
             }
         ) {
             p {
-                +"""Zalphion was founded partly in response to the collapse of the Software Engineering Profession.
+                +"""Zalphion was founded partly in response to the decline of the Software Engineering Profession.
 We don't tolerate any vibe coding or Agentic Systems.  Instead, we make limited use of AI to amplify our understanding rather than attempt to supplant it."""
             }
 

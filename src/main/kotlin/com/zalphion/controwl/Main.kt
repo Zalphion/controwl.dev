@@ -1,19 +1,18 @@
 package com.zalphion.controwl
 
-import com.zalphion.controwl.paddle.PaddleClient
-import com.zalphion.controwl.paddle.PaddleConfig
-import com.zalphion.controwl.paddle.PaddleProduct
-import com.zalphion.controwl.paddle.PriceId
-import com.zalphion.controwl.paddle.PricePreviewData
-import com.zalphion.controwl.pages.Page
-import com.zalphion.controwl.pages.notFoundPage
-import com.zalphion.controwl.pages.privacyPage
-import com.zalphion.controwl.pages.termsPage
-import com.zalphion.controwl.pages.mainPage
-import com.zalphion.controwl.pages.robotsPage
-import com.zalphion.controwl.pages.siteMapPage
+import com.zalphion.controwl.lib.RasterFavicon
+import com.zalphion.controwl.lib.IMAGE_ICO
+import com.zalphion.controwl.lib.rasterizeSvg
+import com.zalphion.controwl.lib.saveIco
+import com.zalphion.controwl.paddle.*
+import com.zalphion.controwl.pages.*
+import org.http4k.core.ContentType
 import org.http4k.core.Uri
+import java.awt.Dimension
 import java.io.File
+import javax.imageio.ImageIO
+import io.github.tobsef.svgo.optimize as optimizeSvg
+
 
 fun main(args: Array<String>) {
     val siteDir = File(args.first())
@@ -59,6 +58,34 @@ fun main(args: Array<String>) {
         clientToken = "test_8f0eb4bb9dab52d9e0b8852a4f8" // client token is public
     )
 
+    val svgSourceDir = File("src/main/svg")
+    require(svgSourceDir.isDirectory)
+
+    val imageTargetDir = siteDir.resolve("static/img").also {
+        if (it.exists()) {
+            it.deleteRecursively()
+        }
+        it.mkdirs()
+    }
+
+
+    val faviconSvg = svgSourceDir.resolve("icon-controwl.svg")
+    require(faviconSvg.isFile)
+
+    val appleTouchIcon = rasterizeAppleTouchIcon(faviconSvg, imageTargetDir)
+    val rasterFavicons = rasterizeFavicons(faviconSvg, imageTargetDir)
+    generatePages(siteDir, siteUri, appleTouchIcon, rasterFavicons, paddleClient, paddleConfig)
+    optimizeSvgs(svgSourceDir, imageTargetDir)
+}
+
+private fun generatePages(
+    siteDir: File,
+    siteUri: Uri,
+    appleTouchIcon: RasterFavicon,
+    rasterFavicons: Collection<RasterFavicon>,
+    paddleClient: PaddleClient,
+    paddleConfig: PaddleConfig
+) {
     val prices = buildList {
         fun get(fn: (PaddleProduct) -> PriceId) = paddleConfig.prices(fn).map { PricePreviewData.ItemDto(it, 1) }
 
@@ -69,14 +96,49 @@ fun main(args: Array<String>) {
         addAll(paddleClient.previewPrices("USD", get {it.usd}))
     }
 
-    val indexablePages = listOf(mainPage(paddleConfig, prices), termsPage(), privacyPage())
-    val htmlPages = indexablePages + notFoundPage()
+    val indexablePages = listOf(
+        mainPage(appleTouchIcon, rasterFavicons, paddleConfig, prices),
+        termsPage(appleTouchIcon, rasterFavicons),
+        privacyPage(appleTouchIcon, rasterFavicons)
+    )
+    val htmlPages = indexablePages + notFoundPage(appleTouchIcon, rasterFavicons)
     val siteMapPage = siteMapPage(siteUri, indexablePages)
     val robotsPage = robotsPage(siteUri, siteMapPage)
 
     fun Page.write() = siteDir.resolve(path.trimStart('/')).writeText(render(siteUri))
-
     htmlPages.forEach { it.write() }
     robotsPage.write()
     siteMapPage.write()
+}
+
+private fun optimizeSvgs(sourceDir: File, targetDir: File) {
+    for (svgFile in sourceDir.walk().filter { it.isFile && it.extension.equals("svg", ignoreCase = true) }) {
+        val targetFile = targetDir.resolve(svgFile.name)
+
+        svgFile.readText()
+            .let(::optimizeSvg).data
+            .also(targetFile::writeText)
+    }
+}
+
+private fun rasterizeFavicons(source: File, targetDir: File) = buildList {
+    for (size in listOf(16, 32, 48, 256)) {
+        val fileName = "favicon-${size}.png"
+        val icon = rasterizeSvg(source, Dimension(size, size))
+        require(ImageIO.write(icon, "png", targetDir.resolve(fileName)))
+        add(RasterFavicon(fileName, ContentType.IMAGE_PNG, size))
+    }
+    for (size in listOf(16, 32, 48)) {
+        val fileName = "favicon-${size}.ico"
+        val icon = rasterizeSvg(source, Dimension(size, size))
+        saveIco(icon, targetDir.resolve(fileName))
+        add(RasterFavicon(fileName, ContentType.IMAGE_ICO, size))
+    }
+}
+
+private fun rasterizeAppleTouchIcon(source: File, targetDir: File, size: Int = 180): RasterFavicon {
+    val fileName = "apple-touch-icon.png"
+    val icon = rasterizeSvg(source, Dimension(size, size))
+    require(ImageIO.write(icon, "png", targetDir.resolve(fileName)))
+    return RasterFavicon(fileName, ContentType.IMAGE_PNG, size)
 }

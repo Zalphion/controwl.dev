@@ -3,6 +3,7 @@ package com.zalphion.controwl.pages
 import com.zalphion.controwl.DESCRIPTION
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
+import com.zalphion.controwl.lib.RasterFavicon
 import com.zalphion.controwl.model.LinkData
 import com.zalphion.controwl.paddle.PaddleConfig
 import com.zalphion.controwl.model.SectionId
@@ -25,14 +26,18 @@ private val SECTION_SDKS = SectionId("sdks")
 private val SECTION_FAQ = SectionId("faq")
 private val SECTION_REGULATORY = SectionId("regulatory")
 
-fun mainPage(paddleConfig: PaddleConfig, prices: Collection<LineItemDto>) = HtmlPage(
+fun mainPage(
+    appleTouchIcon: RasterFavicon,
+    rasterFavicons: Collection<RasterFavicon>,
+    paddleConfig: PaddleConfig,
+    prices: Collection<LineItemDto>
+) = HtmlPage(
     subTitle = DESCRIPTION,
     path = INDEX_PATH,
     description = SEO_DESCRIPTION,
-    structuredData = true,
-    customStructuredData = { siteUri ->
-        mainStructuredData(siteUri, this, paddleConfig, prices)
-    },
+    appleTouchIcon = appleTouchIcon,
+    rasterFavicons = rasterFavicons,
+    structuredData = { page, siteUri -> mainStructuredData(siteUri, page, paddleConfig, prices) },
     links = listOf(
         LinkData("Home", SECTION_HERO.toSelector()),
         LinkData("Capabilities", SECTION_CAPABILITIES.toSelector()),

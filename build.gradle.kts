@@ -1,9 +1,4 @@
 import com.sass_lang.embedded_protocol.OutputStyle
-import com.zalphion.controwl.extractWebJar
-import com.zalphion.controwl.loadSvg
-import com.zalphion.controwl.saveSvg
-import com.zalphion.controwl.startDevelopmentServer
-import com.zalphion.controwl.stripMetadata
 import io.freefair.gradle.plugins.sass.SassCompile
 
 plugins {
@@ -20,15 +15,18 @@ dependencies {
     implementation(libs.kotlinx.html)
     implementation(libs.commonmark)
     implementation(libs.http4k.format.moshi)
-    implementation(libs.http4k.format.jackson.xml)
+    implementation(libs.svgo)
+    implementation(libs.twelvemonkeys)
 
-    runtimeOnly(libs.webjars.font.rubik)
-    runtimeOnly(libs.webjars.font.montseratt)
+    runtimeOnly(libs.batik)
+    runtimeOnly(libs.twelvemonkeys.batik)
+    runtimeOnly(libs.twelvemonkeys.bmp)
 }
 
 val siteDir = layout.buildDirectory.dir("site")
+val generatedDir = layout.buildDirectory.dir("generated/kotlin")
 
-val html = tasks.register<JavaExec>("html") {
+val generate = tasks.register<JavaExec>("generate") {
     group = "site"
     description = "Generate index.html in site dir"
 
@@ -37,13 +35,13 @@ val html = tasks.register<JavaExec>("html") {
 
     argumentProviders.add(CommandLineArgumentProvider {
         listOf(
-            siteDir.get().asFile.absolutePath,
+            generatedDir.get().asFile.absolutePath,
             "https://www.controwl.dev"
         )
     })
 
     inputs.files(sourceSets.main.get().allSource)
-    outputs.dir(siteDir)
+    outputs.dir(generatedDir)
 }
 
 val scss = tasks.register<SassCompile>("scss") {
@@ -57,42 +55,20 @@ val scss = tasks.register<SassCompile>("scss") {
     outputStyle = OutputStyle.COMPRESSED
 }
 
-val generateControwlIcons = tasks.register<DefaultTask>("generateControwlIcons") {
-    group = "site"
-    description = "Strip editor metadata and generate the Controwl icon variants"
-
-    val sourceDir = layout.projectDirectory.dir("src/main/svg")
-    val outputDir = layout.buildDirectory.dir("generated/icons")
-
-    inputs.dir(sourceDir)
-    outputs.dir(outputDir)
-
-    doLast {
-        for (file in sourceDir.asFileTree) {
-            val svg = file.loadSvg()
-            svg.documentElement.stripMetadata()
-            svg.saveSvg(outputDir.get().file(file.name).asFile)
-        }
-    }
-}
-
-
-val static = tasks.register<Sync>("static") {
+val site = tasks.register<Sync>("site") {
     group = "site"
     description = "Copy assets to site dir"
-    dependsOn(scss)
+    dependsOn(scss, generate)
 
+    from(generate)
     from(scss) {
-        into("css")
+        into("static/css")
     }
     from("src/main/img") {
-        into("img")
-    }
-    from(generateControwlIcons) {
-        into("img")
+        into("static/img")
     }
     from("src/main/js") {
-        into("js")
+        into("static/js")
     }
 
     val webjars = configurations.detachedConfiguration(
@@ -111,11 +87,11 @@ val static = tasks.register<Sync>("static") {
     extractWebJar(webjars, libs.webjars.font.rubik.get().name, targetSubDir = "fonts/rubik", includePatterns = arrayOf("index.css", "files/*-normal.woff2"))
     extractWebJar(webjars, libs.webjars.font.roboto.get().name, targetSubDir = "fonts/roboto", includePatterns = arrayOf("index.css", "files/*-normal.woff2"))
 
-    into(siteDir.map { it.dir("static") })
+    into(siteDir)
 }
 
 tasks.build {
-    dependsOn(html, static)
+    dependsOn(site)
 }
 
 val serve = tasks.register<Exec>("serve") {
@@ -127,7 +103,14 @@ val serve = tasks.register<Exec>("serve") {
     val port = 8080
 
     doFirst {
-        startDevelopmentServer(port)
+        val binDir = javaToolchains
+            .launcherFor(java.toolchain).get()
+            .metadata.installationPath.dir("bin").asFile
+
+        val isWindows = System.getProperty("os.name").lowercase().contains("win")
+        val jwebserver = File(binDir, "jwebserver${if (isWindows) ".exe" else ""}")
+
+        commandLine(jwebserver.absolutePath, "-p", port)
     }
 }
 
@@ -135,5 +118,33 @@ kotlin {
     jvmToolchain(27)
     compilerOptions {
         allWarningsAsErrors = true
+    }
+}
+
+private fun Sync.extractWebJar(
+    config: Configuration,
+    artifactName: String,
+    targetSubDir: String = artifactName,
+    sourceSubDir: String = "",
+    vararg includePatterns: String = arrayOf("**/*")
+) {
+    val subPathPrefix = if (sourceSubDir.isNotEmpty()) "${sourceSubDir}/" else ""
+    val regex = "^META-INF/resources/webjars/${Regex.escape(artifactName)}/[^/]+/$subPathPrefix(.*)$".toRegex()
+
+    from(config.elements.map { locations ->
+        locations.filter { it.asFile.name.startsWith(artifactName) && it.asFile.name.endsWith(".jar") }.map { project.zipTree(it.asFile) }
+    }) {
+        for (pattern in includePatterns) {
+            include("META-INF/resources/webjars/${artifactName}/*/$subPathPrefix$pattern")
+        }
+        eachFile {
+            val match = regex.matchEntire(path)
+            if (match != null) {
+                path = "static/$targetSubDir/${match.groupValues[1]}"
+            } else {
+                exclude()
+            }
+        }
+        includeEmptyDirs = false
     }
 }

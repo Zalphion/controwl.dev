@@ -2,8 +2,9 @@ package com.zalphion.controwl.sections
 
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
-import com.zalphion.controwl.FAVICON_URI
-import com.zalphion.controwl.MASCOT_URI
+import com.zalphion.controwl.LOGO_URI
+import com.zalphion.controwl.ICON_URI
+import com.zalphion.controwl.imageUri
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.templates.capabilityCard
 import kotlinx.html.*
@@ -18,7 +19,7 @@ fun FlowContent.compareSection() {
                 header = {
                     competitorLabel(
                         name = "ConfigCat",
-                        uri = Uri.of("/static/img/logo-configcat.svg"),
+                        uri = imageUri("logo-configcat.svg"),
                         height = HEADING_HEIGHT,
                         width = 202
                     )
@@ -36,7 +37,7 @@ fun FlowContent.compareSection() {
                 header = {
                     competitorLabel(
                         name = "LaunchDarkly",
-                        uri = Uri.of("/static/img/logo-launch-darkly.svg"),
+                        uri = imageUri("logo-launch-darkly.svg"),
                         width = 207,
                         height = HEADING_HEIGHT,
                     )
@@ -56,7 +57,7 @@ fun FlowContent.compareSection() {
                 header = {
                     competitorLabel(
                         name = "Unleash",
-                        uri = Uri.of("/static/img/logo-unleash.svg"),
+                        uri = imageUri("logo-unleash.svg"),
                         height = HEADING_HEIGHT,
                         width = 112
                     )
@@ -70,7 +71,7 @@ fun FlowContent.compareSection() {
             }
         }
         div("col-lg-6 compare-featured") {
-            img(src = MASCOT_URI.toString(), classes = "compare-mascot d-none d-md-block") {
+            img(src = ICON_URI.toString(), classes = "compare-mascot d-none d-md-block") {
                 width = "200"
                 height = "200"
                 ariaHidden = true
@@ -79,7 +80,7 @@ fun FlowContent.compareSection() {
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img(src = FAVICON_URI.toString()) {
+                        img(src = LOGO_URI.toString()) {
                             width = "32"
                             height = "32"
                             alt = ""

@@ -21,8 +21,6 @@ These are injected by Gradle into the distribution package at build time.
 
 - about company/founder page
 - product screenshots in capabilities section
-- make ico and png files for clients not supporting svgs
-  - give them a solid white fill
 
 ### Pre-Launch
 

@@ -1,7 +1,7 @@
 package com.zalphion.controwl.sections
 
 import com.zalphion.controwl.APP_URI
-import com.zalphion.controwl.MASCOT_URI
+import com.zalphion.controwl.ICON_URI
 import com.zalphion.controwl.components.bsSelect
 import com.zalphion.controwl.lib.alpineClasses
 import com.zalphion.controwl.lib.ariaLabel
@@ -192,7 +192,7 @@ private fun FlowContent.price(
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
-        img(src = MASCOT_URI.toString(), classes = "price-mascot d-none d-md-block") {
+        img(src = ICON_URI.toString(), classes = "price-mascot d-none d-md-block") {
             width = "200"
             height = "200"
             attributes["n"] = "true"

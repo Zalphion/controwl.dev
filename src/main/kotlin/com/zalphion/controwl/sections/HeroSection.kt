@@ -3,9 +3,10 @@ package com.zalphion.controwl.sections
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
 import com.zalphion.controwl.DESCRIPTION
-import com.zalphion.controwl.MASCOT_URI
+import com.zalphion.controwl.ICON_URI
 import com.zalphion.controwl.SELF_HOSTED_DOCS_URI
 import com.zalphion.controwl.TAGLINE
+import com.zalphion.controwl.imageUri
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.lib.ariaLabel
 import kotlinx.html.*
@@ -21,7 +22,7 @@ fun SECTION.heroSection() {
                 span("text-nowrap") { // never break up the "behoove"
                     +"Beh"
                     span("visually-hidden") { +"oo" } // image alt apparently isn't good enough here
-                    img(src = "/static/img/eyes.svg") {
+                    img(src = imageUri("eyes.svg").toString()) {
                         alt = ""
                         width = "64"
                         height = "32"
@@ -63,7 +64,7 @@ fun SECTION.heroSection() {
         }
     }
 
-    img(src = MASCOT_URI.toString(), alt = "", classes = "hero-mascot d-none d-xl-block") {
+    img(src = ICON_URI.toString(), alt = "", classes = "hero-mascot d-none d-xl-block") {
         width = "300"
         height = "300"
         ariaHidden = true
