@@ -78,70 +78,73 @@ private fun generatePages(
         addAll(paddleClient.previewPrices("USD", get {it.usd}))
     }
 
-    val indexablePages = listOf(
-        mainPage(paddleConfig, prices),
-        termsPage(),
-        privacyPage(),
-        aboutPage()
-    )
-    val htmlPages = indexablePages + notFoundPage()
-    val siteMapPage = siteMapPage(siteUri, indexablePages)
-    val robotsPage = robotsPage(siteUri, siteMapPage)
-
     fun Page.write() = siteDir.resolve(path.trimStart('/')).writeText(render(context))
-    htmlPages.forEach { it.write() }
-    robotsPage.write()
-    siteMapPage.write()
+
+    val indexablePages = listOf(mainPage(paddleConfig, prices), termsPage(), privacyPage())
+
+    indexablePages.forEach { it.write() }
+    notFoundPage().write()
+    val siteMapPage = siteMapPage(siteUri, indexablePages).apply { write() }
+    robotsPage(siteUri, siteMapPage).write()
 }
 
 
 private fun buildPageContext(siteDir: File, siteUri: Uri): PageContext {
     val svgSourceDir = File("src/main/svg").also { require(it.isDirectory) }
-    val iconControwl = svgSourceDir.resolve("icon-controwl.svg")
+    val imageSourceDir = File("src/main/img").also { require(it.isDirectory) }
 
     val imageBaseUri = Uri.of("static/img")
-    val imageDir = siteDir.resolve("static/img").also {
+    val imageTargetDir = siteDir.resolve("static/img").also {
         if (it.exists()) {
             it.deleteRecursively()
         }
         it.mkdirs()
     }
 
+    fun File.importRaster(contentType: ContentType): RasterImageMeta {
+        val image = ImageIO.read(this)
+        // Don't write; site task handles the copy itself
+        return RasterImageMeta(
+            uri = imageBaseUri.extend(Uri.of(name)),
+            contentType = contentType,
+            dimensions = Dimension(image.width, image.height)
+        )
+    }
+
+    val iconControwl = svgSourceDir.resolve("icon-controwl.svg")
+
     return PageContext(
         siteUri = siteUri,
 
-        iconControwl = iconControwl.optimizeSvg(imageDir, imageBaseUri),
-        iconZalphion = ImageIO.read(File("src/main/img/icon-zalphion.png")).let { image ->
-            // Don't write; site task handles the copy itself
-            RasterImageMeta(
-                uri = imageBaseUri.extend(Uri.of("icon-zalphion.png")),
-                contentType = ContentType.IMAGE_PNG,
-                dimensions = Dimension(image.width, image.height)
-            )
-        },
-        logoControwl = svgSourceDir.resolve("logo-controwl.svg").optimizeSvg(imageDir, imageBaseUri),
-        eyes = svgSourceDir.resolve("eyes.svg").optimizeSvg(imageDir, imageBaseUri),
+        portraitAndrew = imageSourceDir.resolve("portrait-andrew.webp").importRaster(RasterFormat.Webp.contentType),
+        iconControwl = iconControwl.optimizeSvg(imageTargetDir, imageBaseUri),
+        iconZalphion = imageSourceDir.resolve("icon-zalphion.png").importRaster(ContentType.IMAGE_PNG),
+        logoControwl = svgSourceDir.resolve("logo-controwl.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        eyes = svgSourceDir.resolve("eyes.svg").optimizeSvg(imageTargetDir, imageBaseUri),
 
         rasterFavicons = listOf(
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Ico, imageDir, imageBaseUri, 16),
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Ico, imageDir, imageBaseUri, 32),
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Ico, imageDir, imageBaseUri, 48),
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageDir, imageBaseUri, 16),
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageDir, imageBaseUri, 32),
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageDir, imageBaseUri, 48),
-            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageDir, imageBaseUri, 256),
-            iconControwl.rasterizeSvg("apple-touch-icon", RasterFormat.Png, imageDir, imageBaseUri, 256),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Ico, imageTargetDir, imageBaseUri, 16),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Ico, imageTargetDir, imageBaseUri, 32),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Ico, imageTargetDir, imageBaseUri, 48),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageTargetDir, imageBaseUri, 16),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageTargetDir, imageBaseUri, 32),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageTargetDir, imageBaseUri, 48),
+            iconControwl.rasterizeSvg("favicon", RasterFormat.Png, imageTargetDir, imageBaseUri, 256),
         ),
-        appleTouchIcon = iconControwl.rasterizeSvg("apple-touch-icon", RasterFormat.Png, imageDir, imageBaseUri, 180),
+        appleTouchIcon = iconControwl.rasterizeSvg("apple-touch-icon", RasterFormat.Png, imageTargetDir, imageBaseUri, 180),
 
-        iconKotlin = svgSourceDir.resolve("icon-kotlin.svg").optimizeSvg(imageDir, imageBaseUri),
-        iconPython = svgSourceDir.resolve("icon-python.svg").optimizeSvg(imageDir, imageBaseUri),
-        iconGo = svgSourceDir.resolve("icon-go.svg").optimizeSvg(imageDir, imageBaseUri),
+        iconKotlin = svgSourceDir.resolve("icon-kotlin.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        iconPython = svgSourceDir.resolve("icon-python.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        iconGo = svgSourceDir.resolve("icon-go.svg").optimizeSvg(imageTargetDir, imageBaseUri),
 
-        logoConfigCat = svgSourceDir.resolve("logo-configcat.svg").optimizeSvg(imageDir, imageBaseUri),
-        logoLaunchDarkly = svgSourceDir.resolve("logo-launch-darkly.svg").optimizeSvg(imageDir, imageBaseUri),
-        logoUnleash = svgSourceDir.resolve("logo-unleash.svg").optimizeSvg(imageDir, imageBaseUri),
+        logoConfigCat = svgSourceDir.resolve("logo-configcat.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        logoLaunchDarkly = svgSourceDir.resolve("logo-launch-darkly.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        logoUnleash = svgSourceDir.resolve("logo-unleash.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        logoHttp4k = svgSourceDir.resolve("logo-http4k.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        logoBrainMade = svgSourceDir.resolve("logo-brainmade.svg").optimizeSvg(imageTargetDir, imageBaseUri),
+        logoAlpine = svgSourceDir.resolve("logo-alpine.svg").optimizeSvg(imageTargetDir, imageBaseUri),
 
-        logoBrainMade = svgSourceDir.resolve("logo-brainmade.svg").optimizeSvg(imageDir, imageBaseUri),
+        bannerServerlessFunctions = imageSourceDir.resolve("banner-serverless-functions.webp").importRaster(RasterFormat.Webp.contentType),
+        bannerIntroToHttp4k = imageSourceDir.resolve("banner-intro-to-http4k.webp").importRaster(RasterFormat.Webp.contentType),
     )
 }

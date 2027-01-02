@@ -6,7 +6,6 @@ import kotlinx.html.*
 
 fun FlowContent.capabilitiesSection() = tabPane {
     tab(
-        id = "flags",
         title = "Feature Flags",
         subtitle = "with Advanced Targeting Rules",
         iconClass = "bi bi-flag",
@@ -23,7 +22,6 @@ fun FlowContent.capabilitiesSection() = tabPane {
     }
 
     tab(
-        id = "properties",
         title = "Properties",
         subtitle = "Remote Config for your Apps",
         iconClass = "bi bi-wrench"
@@ -38,7 +36,6 @@ fun FlowContent.capabilitiesSection() = tabPane {
         }
     }
     tab(
-        id = "self-hosting",
         title = "Self-Hosting",
         subtitle = "Take Full Control of your Server",
         iconClass = "bi bi-server"
@@ -53,7 +50,6 @@ fun FlowContent.capabilitiesSection() = tabPane {
         }
     }
     tab(
-        id = "free",
         title = "Free Tier",
         subtitle = "Evaluate all features with no time limit",
         iconClass = "bi bi-gift"

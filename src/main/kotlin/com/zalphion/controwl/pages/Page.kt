@@ -2,7 +2,7 @@ package com.zalphion.controwl.pages
 
 import com.zalphion.controwl.ABOUT_PATH
 import com.zalphion.controwl.APP_NAME
-import com.zalphion.controwl.CORPORATION_NAME
+import com.zalphion.controwl.CORPORATION_NAME_FULL
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.PRIVACY_PATH
 import com.zalphion.controwl.TERMS_PATH
@@ -13,10 +13,11 @@ import com.zalphion.controwl.lib.ariaExpanded
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.lib.ariaLabel
 import com.zalphion.controwl.lib.property
+import com.zalphion.controwl.lib.size
+import com.zalphion.controwl.lib.uri
 import com.zalphion.controwl.model.LinkData
 import kotlinx.html.*
 import kotlinx.html.stream.createHTML
-import org.http4k.core.Uri
 import org.http4k.core.extend
 import org.http4k.format.Moshi
 import org.http4k.format.MoshiNode
@@ -64,10 +65,9 @@ class HtmlPage(
                 div("header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between") {
                     a(classes = "logo d-flex align-items-center me-auto me-xl-0") {
                         href = INDEX_PATH
-                        img(src = context.iconControwl.uri.toString()) {
-                            width = context.iconControwl.forWidth(36).toString()
-                            height = "36"
-                            alt = "" // irrelevant to screen reader
+                        img("") {
+                            uri = context.iconControwl.uri
+                            size = context.iconControwl.forWidth(36)
                         }
                         span("sitename") {
                             +APP_NAME
@@ -108,15 +108,14 @@ class HtmlPage(
                 div("row gy-3") { // wrapper required to vertically centre
                     div("col-md-6 order-2 order-md-1") {
                         div("copyright") {
-                            img(src = context.iconControwl.uri.toString(), classes = "me-2") {
-                                width = "24"
-                                height = "24"
-                                alt = "" // irrelevant to screen readers
+                            img("", classes = "me-2") {
+                                uri = context.iconControwl.uri
+                                size = context.iconControwl.forHeight(24)
                                 ariaHidden = true
                                 loading = ImgLoading.lazy
                             }
                             strong {
-                                +"© ${CORPORATION_NAME.trimEnd('.')}"
+                                +"© ${CORPORATION_NAME_FULL.trimEnd('.')}"
                             }
                         }
                     }

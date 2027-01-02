@@ -2,7 +2,7 @@ package com.zalphion.controwl.pages
 
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
-import com.zalphion.controwl.CORPORATION_NAME
+import com.zalphion.controwl.CORPORATION_NAME_FULL
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.SEO_DESCRIPTION
 import com.zalphion.controwl.paddle.LineItemDto
@@ -179,7 +179,7 @@ private fun organizationNode(context: PageContext) = MoshiObject(
     "@type" to MoshiString("Organization"),
     "@id" to MoshiString(context.siteUri.path("/").fragment("organization").toString()),
     "name" to MoshiString("Zalphion"),
-    "legalName" to MoshiString(CORPORATION_NAME),
+    "legalName" to MoshiString(CORPORATION_NAME_FULL),
     "url" to MoshiString(context.siteUri.path(INDEX_PATH).toString()),
     "sameAs" to MoshiArray(MoshiString("https://github.com/Zalphion")),
     "logo" to MoshiString(context.siteUri.extend(context.iconZalphion.uri).toString()),

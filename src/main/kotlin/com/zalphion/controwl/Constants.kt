@@ -4,7 +4,8 @@ import org.http4k.core.Uri
 import org.http4k.core.extend
 
 const val APP_NAME = "Controwl"
-const val CORPORATION_NAME = "Zalphion Systems Inc."
+const val CORPORATION_NAME = "Zalphion"
+const val CORPORATION_NAME_FULL = "Zalphion Systems Inc."
 const val TAGLINE = "Wise Releases Behoove You"
 const val DESCRIPTION = "Feature Flags for Developers"
 
@@ -18,8 +19,13 @@ const val TERMS_PATH = "/terms.html"
 const val PRIVACY_PATH = "/privacy.html"
 
 private val URI_REPO_SERVER = Uri.of("https://github.com/Zalphion/Controwl-Server")
-fun serverIssueUri(number: Int) = URI_REPO_SERVER.extend(Uri.of("issues/$number")).toString()
-fun serverViewUri(viewId: String) = URI_REPO_SERVER.extend(Uri.of("issues/views/$viewId")).toString()
+val URI_SERVER_ISSUES = URI_REPO_SERVER.extend(Uri.of("issues"))
+fun serverIssueUri(number: Int) = URI_SERVER_ISSUES.extend(Uri.of(number.toString())).toString()
+
+private fun serverViewUri(viewId: String) = URI_REPO_SERVER.extend(Uri.of("issues/views/$viewId")).toString()
+val URI_SERVER_FEATURE_REQUESTS = serverViewUri("MDQ6VmlldzM5MjYw")
+
+val URI_SERVER_DISCUSSIONS = URI_REPO_SERVER.extend(Uri.of("discussions"))
 
 val SELF_HOSTED_DOCS_URI = URI_REPO_SERVER.extend(Uri.of("blob/main/HOSTED.md")).toString()
 

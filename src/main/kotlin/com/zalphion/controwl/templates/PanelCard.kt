@@ -3,13 +3,13 @@ package com.zalphion.controwl.templates
 import com.zalphion.controwl.lib.xShow
 import kotlinx.html.*
 
-fun FlowContent.panelCard(title: String, block: PanelCardBuilder.() -> Unit) {
+fun FlowContent.panelCard(title: String? = null, block: PanelCardBuilder.() -> Unit) {
     PanelCardBuilder(title).apply(block).build(this)
 }
 
 @HtmlTagMarker
 class PanelCardBuilder(
-    val title: String,
+    val title: String?,
     private var badge: (SPAN.() -> Unit)? = null,
     private val cardOperations: MutableList<DIV.() -> Unit> = mutableListOf(),
     private val bodyOperations: MutableList<DIV.() -> Unit> = mutableListOf()
@@ -28,12 +28,19 @@ class PanelCardBuilder(
         }
 
         div("panel-body d-flex flex-column justify-content-start") {
-            div("d-flex justify-content-between align-items-center mb-3") {
-                classes += "flex-wrap" // wrap the whole badge onto a newline on narrow screens, rather than split the badge
+            val panelTitle = this@PanelCardBuilder.title
+            val panelBadge = this@PanelCardBuilder.badge
 
-                h3 { +this@PanelCardBuilder.title }
-                this@PanelCardBuilder.badge?.also {
-                    span(block = it)
+            if (panelTitle != null || panelBadge != null) {
+                div("d-flex justify-content-between align-items-center mb-3") {
+                    classes += "flex-wrap" // wrap the whole badge onto a newline on narrow screens, rather than split the badge
+
+                    if (panelTitle != null) {
+                        h3 { +this@PanelCardBuilder.title }
+                    }
+                    panelBadge?.also {
+                        span(block = it)
+                    }
                 }
             }
 

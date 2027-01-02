@@ -7,6 +7,7 @@ import org.http4k.core.Uri
 data class PageContext(
     val siteUri: Uri,
 
+    val portraitAndrew: RasterImageMeta,
     val iconControwl: VectorImageMeta,
     val iconZalphion: RasterImageMeta,
     val logoControwl: VectorImageMeta,
@@ -22,6 +23,10 @@ data class PageContext(
     val logoConfigCat: VectorImageMeta,
     val logoLaunchDarkly: VectorImageMeta,
     val logoUnleash: VectorImageMeta,
+    val logoBrainMade: VectorImageMeta,
+    val logoHttp4k: VectorImageMeta,
+    val logoAlpine: VectorImageMeta,
 
-    val logoBrainMade: VectorImageMeta
+    val bannerServerlessFunctions: RasterImageMeta,
+    val bannerIntroToHttp4k: RasterImageMeta,
 )

@@ -4,6 +4,8 @@ import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.INDEX_PATH
 import com.zalphion.controwl.templates.NavMenuGetStartedButton
 import com.zalphion.controwl.lib.ariaHidden
+import com.zalphion.controwl.lib.size
+import com.zalphion.controwl.lib.uri
 import com.zalphion.controwl.templates.buildButton
 import kotlinx.html.*
 
@@ -18,9 +20,9 @@ fun notFoundPage() = HtmlPage(
 ) { context ->
     section("section legal-section") {
         div("container text-center py-5") {
-            img(src = context.iconControwl.uri.toString(), alt = "", classes = "mb-4") {
-                width = "160"
-                height = "160"
+            img("", classes = "mb-4") {
+                uri = context.iconControwl.uri
+                size = context.iconControwl.forWidth(160)
                 ariaHidden = true
             }
             h1("display-4 fw-bold mb-3") {

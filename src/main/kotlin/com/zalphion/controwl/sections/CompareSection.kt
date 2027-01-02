@@ -4,6 +4,8 @@ import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.APP_URI
 import com.zalphion.controwl.lib.VectorImageMeta
 import com.zalphion.controwl.lib.ariaHidden
+import com.zalphion.controwl.lib.size
+import com.zalphion.controwl.lib.uri
 import com.zalphion.controwl.pages.PageContext
 import com.zalphion.controwl.templates.capabilityCard
 import kotlinx.html.*
@@ -52,20 +54,18 @@ fun FlowContent.compareSection(context: PageContext) {
             }
         }
         div("col-lg-6 compare-featured") {
-            img(src = context.iconControwl.uri.toString(), classes = "compare-mascot d-none d-md-block") {
-                width = "200"
-                height = context.iconControwl.forWidth(HEADING_HEIGHT).height.toString()
+            img("", classes = "compare-mascot d-none d-md-block") {
+                context.iconControwl.uri
+                size = context.iconControwl.forWidth(200)
                 ariaHidden = true
-                alt = ""
                 loading = ImgLoading.lazy
             }
             competitorCard(
                 header = {
                     div("d-flex align-items-center gap-2") { // hack to work against the original icon-badge alignment of the theme
-                        img(src = context.iconControwl.uri.toString()) {
-                            width = context.iconControwl.forHeight(HEADING_HEIGHT).width.toString()
-                            height = HEADING_HEIGHT.toString()
-                            alt = ""
+                        img("") {
+                            context.iconControwl.uri
+                            size = context.iconControwl.forHeight(HEADING_HEIGHT)
                             ariaHidden = true
                             loading = ImgLoading.lazy
                         }
@@ -141,11 +141,9 @@ private fun FlowContent.competitorCard(
 private const val HEADING_HEIGHT = 32
 
 private fun FlowContent.competitorLabel(name: String, meta: VectorImageMeta, height: Int = HEADING_HEIGHT) {
-    val dimensions = meta.forHeight(height)
-    img(src = meta.uri.toString()) {
-        this.width = dimensions.width.toString()
-        this.height = dimensions.height.toString()
-        alt = ""
+    img("") {
+        uri = meta.uri
+        size = meta.forHeight(height)
         ariaHidden = true
         loading = ImgLoading.lazy
     }

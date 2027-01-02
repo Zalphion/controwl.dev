@@ -22,4 +22,5 @@ batik = "org.apache.xmlgraphics:batik-transcoder:1.19"
 twelvemonkeys = { module = "com.twelvemonkeys.imageio:imageio", version.ref = "twelvemonkeys" }
 twelvemonkeys-batik = { module = "com.twelvemonkeys.imageio:imageio-batik", version.ref = "twelvemonkeys" }
 twelvemonkeys-bmp = { module = "com.twelvemonkeys.imageio:imageio-bmp", version.ref = "twelvemonkeys" }
+twelvemonkeys-webp = { module = "com.twelvemonkeys.imageio:imageio-webp", version.ref = "twelvemonkeys" }
 svgo = "io.github.tobsef:svgo-kt:4.1.0"

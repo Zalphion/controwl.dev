@@ -2,6 +2,8 @@ package com.zalphion.controwl.templates
 
 import com.zalphion.controwl.lib.VectorImageMeta
 import com.zalphion.controwl.lib.ariaHidden
+import com.zalphion.controwl.lib.size
+import com.zalphion.controwl.lib.uri
 import com.zalphion.controwl.model.BadgeData
 import kotlinx.html.*
 
@@ -10,10 +12,9 @@ fun FlowContent.statusTile(
     icon: VectorImageMeta,
     badge: BadgeData? = null
 ) = div("status-tile") {
-    img(classes = "tile-icon", src = icon.uri.toString()) {
-        width = icon.forHeight(32).width.toString()
-        height = "32"
-        alt = ""
+    img("", classes = "tile-icon") {
+        uri = icon.uri
+        size = icon.forHeight(32)
         ariaHidden = true
         loading = ImgLoading.lazy
     }

@@ -1,10 +1,18 @@
 # Terms of Service
 
-**Effective date:** 2026-12-10
+**Last Updated:** 2027-01-01
 
 These Terms of Service ("Terms") govern your use of Controwl (the "Service"), operated by Zalphion Systems Inc. ("we", "us", or "our").
 
 By creating an account or using the Service, you agree to these Terms. If you do not agree, you must not use the Service.
+
+## 0. TL;DR
+
+- Provided **as-is**; vote for and comment on the [SLA Feature Request](https://github.com/Zalphion/Controwl-Server/issues/16)
+- You retain full ownership of the data you submit
+- Paid Self-Hosted entitlements require online activation and renewal
+- Each SDK takes great care to insulate your application from faults
+- Cancel at any time-
 
 ## 1. The Service
 

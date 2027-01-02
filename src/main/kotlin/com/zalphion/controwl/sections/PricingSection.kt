@@ -5,6 +5,8 @@ import com.zalphion.controwl.templates.bsSelect
 import com.zalphion.controwl.lib.alpineClasses
 import com.zalphion.controwl.lib.ariaHidden
 import com.zalphion.controwl.lib.ariaLabel
+import com.zalphion.controwl.lib.size
+import com.zalphion.controwl.lib.uri
 import com.zalphion.controwl.lib.xCloak
 import com.zalphion.controwl.lib.xData
 import com.zalphion.controwl.paddle.PaddleConfig
@@ -201,11 +203,10 @@ private fun FlowContent.price(
     recommended: Boolean = false
 ) = div("col-lg-4 col-md-6 position-relative") {
     if (recommended) {
-        img(src = context.iconControwl.uri.toString(), classes = "price-mascot d-none d-md-block") {
-            width = context.iconControwl.forHeight(200).width.toString()
-            height = "200"
+        img("", classes = "price-mascot d-none d-md-block") {
+            uri = context.iconControwl.uri
+            size = context.iconControwl.forHeight(200)
             ariaHidden = true
-            alt = ""
             loading = ImgLoading.lazy
         }
     }

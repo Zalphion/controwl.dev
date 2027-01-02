@@ -5,6 +5,16 @@
 Zalphion Systems Inc. ("we", "us", or "our") respects your privacy.
 This policy explains what information we collect, how we use it, and how it is handled when you use our service.
 
+## 0. Tl;DR
+
+- We do not sell your data
+- We use only essential cookies
+- Our servers and data are located in Canada, but we operate a worldwide CDN
+- Data is encrypted at rest and in transit over the public internet
+- We use Paddle as our Billing Service, and share only the data necessary to operate it
+- Deleted resources have their data removed from active systems immediately
+- Self-Hosted Deployments share only the data necessary for entitlement sync
+
 ## 1. Information We Collect
 
 We collect the following categories of information:

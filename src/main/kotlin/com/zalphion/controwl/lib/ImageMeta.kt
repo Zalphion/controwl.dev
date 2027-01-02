@@ -8,26 +8,28 @@ import kotlin.math.roundToInt
 sealed interface ImageMeta {
     val uri: Uri
     val contentType: ContentType
+    val aspectRatio: Float
+
+    fun forWidth(width: Int) = Dimension(width, (width / aspectRatio).roundToInt())
+    fun forHeight(height: Int) = Dimension((height * aspectRatio).roundToInt(), height)
 }
 
 data class RasterImageMeta(
     override val uri: Uri,
     override val contentType: ContentType,
     val dimensions: Dimension
-): ImageMeta
+): ImageMeta {
+    override val aspectRatio get() = dimensions.width.toFloat() / dimensions.height
+}
 
 data class VectorImageMeta(
     override val uri: Uri,
     override val contentType: ContentType,
-    val aspectRatio: Float
-): ImageMeta {
-    fun forWidth(width: Int) = Dimension(width, (width / aspectRatio).roundToInt())
-    fun forHeight(height: Int) = Dimension((height * aspectRatio).roundToInt(), height)
-}
+    override val aspectRatio: Float
+): ImageMeta
 
 enum class RasterFormat(val contentType: ContentType, val extension: String) {
     Png(ContentType.IMAGE_PNG, "png"),
     Ico(ContentType("image/x-icon"), "ico"),
-    Avif(ContentType("image/avif"), "avif"),
     Webp(ContentType("image/webp"), "webp");
 }

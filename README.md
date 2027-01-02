@@ -19,7 +19,7 @@ These are injected by Gradle into the distribution package at build time.
 
 ### Important
 
-- about company/founder page
+- contact us form (replaces email in terms and nicer to include)
 - product screenshots in capabilities section
 - share-mark
   - Export a 1200x630 PNG or JPEG with the Controwl name, the owl and a short product line. Point

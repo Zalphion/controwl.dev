@@ -21,6 +21,7 @@ dependencies {
     runtimeOnly(libs.batik)
     runtimeOnly(libs.twelvemonkeys.batik)
     runtimeOnly(libs.twelvemonkeys.bmp)
+    runtimeOnly(libs.twelvemonkeys.webp)
 }
 
 val siteDir = layout.buildDirectory.dir("site")

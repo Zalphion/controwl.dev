@@ -1,7 +1,12 @@
 package com.zalphion.controwl.lib
 
+import kotlinx.html.A
 import kotlinx.html.HTMLTag
+import kotlinx.html.IMG
 import kotlinx.html.META
+import org.http4k.core.Uri
+import org.http4k.core.parse
+import java.awt.Dimension
 import kotlin.collections.first
 import kotlin.collections.joinToString
 import kotlin.collections.set
@@ -29,6 +34,17 @@ enum class HtmlAriaRole {
     Table, Row, List, ListItem, Link, Paragraph, ComboBox, Presentation
 }
 
+var IMG.size: Dimension?
+    get() = Dimension(width.toInt(), height.toInt())
+    set(value) {
+        height = value?.height?.toString() ?: ""
+        width = value?.width?.toString() ?: ""
+    }
+
+var IMG.uri by uriAttribute("src")
+
+var A.uri by uriAttribute("href")
+
 var META.property by stringAttribute("property")
 
 fun stringAttribute(attributeName: String) = object : ReadWriteProperty<HTMLTag, String?> {
@@ -51,6 +67,20 @@ fun booleanAttribute(attributeName: String) = object : ReadWriteProperty<HTMLTag
     }
 
     override fun setValue(thisRef: HTMLTag, property: KProperty<*>, value: Boolean?) {
+        if (value != null) {
+            thisRef.attributes[attributeName] = value.toString()
+        } else {
+            thisRef.attributes.remove(attributeName)
+        }
+    }
+}
+
+fun uriAttribute(attributeName: String) = object : ReadWriteProperty<HTMLTag, Uri?> {
+    override fun getValue(thisRef: HTMLTag, property: KProperty<*>): Uri? {
+        return thisRef.attributes[attributeName]?.let(Uri::of)
+    }
+
+    override fun setValue(thisRef: HTMLTag, property: KProperty<*>, value: Uri?) {
         if (value != null) {
             thisRef.attributes[attributeName] = value.toString()
         } else {

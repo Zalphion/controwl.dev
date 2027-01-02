@@ -2,7 +2,7 @@ package com.zalphion.controwl.sections
 
 import com.zalphion.controwl.APP_NAME
 import com.zalphion.controwl.serverIssueUri
-import com.zalphion.controwl.serverViewUri
+import com.zalphion.controwl.URI_SERVER_FEATURE_REQUESTS
 import com.zalphion.controwl.templates.faq
 import kotlinx.html.FlowContent
 import kotlinx.html.a
@@ -36,7 +36,7 @@ fun FlowContent.faqSection() {
                 item("$APP_NAME doesn't satisfy an important requirement of mine!") {
                     p {
                         +"Check out the "
-                        a(href = serverViewUri("MDQ6VmlldzM5MjYw")) {
+                        a(href = URI_SERVER_FEATURE_REQUESTS) {
                             target = "_blank"
                             +"Feature Requests"
                         }

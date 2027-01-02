@@ -12,17 +12,19 @@ import kotlinx.html.DIV
 import kotlinx.html.FlowContent
 import kotlinx.html.HtmlTagMarker
 import kotlinx.html.SPAN
+import kotlinx.html.classes
 import kotlinx.html.div
 import kotlinx.html.id
 import kotlinx.html.li
 import kotlinx.html.ul
+import kotlin.math.absoluteValue
+import kotlin.random.Random
 
 @HtmlTagMarker
 class TabPaneBuilder {
     val tabs = mutableListOf<TabData>()
 
     fun tab(
-        id: String,
         title: String,
         iconClass: String,
         subtitle: String? = null,
@@ -30,7 +32,6 @@ class TabPaneBuilder {
         content: DIV.() -> Unit
     ) {
         tabs += TabData(
-            id = id,
             title = title,
             subtitle = subtitle,
             iconClass = iconClass,
@@ -41,7 +42,6 @@ class TabPaneBuilder {
 }
 
 class TabData(
-    val id: String,
     val title: String,
     val subtitle: String?,
     val iconClass: String,
@@ -49,32 +49,37 @@ class TabData(
     val content: DIV.() -> Unit
 )
 
-fun FlowContent.tabPane(block: TabPaneBuilder.() -> Unit) = div("row g-4") {
+fun FlowContent.tabPane(vararg classes: String, block: TabPaneBuilder.() -> Unit) = div("row g-4") {
     val builder = TabPaneBuilder().apply(block)
-    val defaultTabId = builder.tabs.first().id
+    val tabs = builder.tabs.withIndex()
+    val tabIdPrefix = "tab-${Random.nextInt().absoluteValue}"
+
+    val defaultTabId = "$tabIdPrefix-${tabs.first().index}"
 
     xData = "{ selected: '$defaultTabId' }"
 
+    this.classes += classes
     div("col-lg-3") {
         div("sidebar-nav") {
             ul("nav nav-pills flex-column") {
                 ariaRole = HtmlAriaRole.TabList
 
-                for (tab in builder.tabs) {
+                for ((index, value) in tabs) {
+                    val tabId = "$tabIdPrefix-$index"
                     li("nav-item") {
                         ariaRole = HtmlAriaRole.Presentation
-                        alpineClasses("active" to "selected === '${tab.id}'")
+                        alpineClasses("active" to "selected === '$tabId'")
                         navLink(
-                            title = tab.title,
-                            subtitle = tab.subtitle,
-                            iconClass = tab.iconClass,
-                            selectedExpression = "selected === '${tab.id}'"
+                            title = value.title,
+                            subtitle = value.subtitle,
+                            iconClass = value.iconClass,
+                            selectedExpression = "selected === '$tabId'"
                         ) {
-                            id = "tab-${tab.id}"
+                            id = tabId
                             ariaRole = HtmlAriaRole.Tab
-                            attributes[":aria-selected"] = "(selected === '${tab.id}').toString()"
-                            ariaControls = "panel-${tab.id}"
-                            alpineOnClick("selected = '${tab.id}'")
+                            attributes[":aria-selected"] = "(selected === '$tabId').toString()"
+                            ariaControls = "panel-$tabId"
+                            alpineOnClick("selected = '$tabId'")
                         }
                     }
                 }
@@ -84,22 +89,23 @@ fun FlowContent.tabPane(block: TabPaneBuilder.() -> Unit) = div("row g-4") {
 
     div("col-lg-9") {
         div("tab-content") {
-            for (tab in builder.tabs) {
-                panelCard(tab.title) {
+            for ((index, value) in tabs) {
+                val tabId = "$tabIdPrefix-$index"
+                panelCard(value.title) {
                     card {
-                        id = "panel-${tab.id}"
+                        id = "panel-$tabId"
                         ariaRole = HtmlAriaRole.TabPanel
-                        ariaLabelledBy = "tab-${tab.id}"
+                        ariaLabelledBy = "tab-$tabId"
                     }
-                    showExpression("selected === '${tab.id}'")
-                    if (tab.id != defaultTabId) {
+                    showExpression("selected === '$tabId'")
+                    if (tabId != defaultTabId) {
                         card { xCloak() } // prevent visual jump on page load for non-default panel
                     }
-                    if (tab.badge != null) {
-                        badge(tab.badge)
+                    if (value.badge != null) {
+                        badge(value.badge)
                     }
                     body {
-                        tab.content(this)
+                        value.content(this)
                     }
                 }
             }
