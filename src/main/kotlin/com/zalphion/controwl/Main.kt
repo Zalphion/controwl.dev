@@ -115,6 +115,7 @@ private fun buildPageContext(siteDir: File, siteUri: Uri): PageContext {
 
     return PageContext(
         siteUri = siteUri,
+        web3FormsKey = "a1d66b5d-f8a4-45f3-b1eb-b8ecced084b6",
 
         portraitAndrew = imageSourceDir.resolve("portrait-andrew.webp").importRaster(RasterFormat.Webp.contentType),
         iconControwl = iconControwl.optimizeSvg(imageTargetDir, imageBaseUri),

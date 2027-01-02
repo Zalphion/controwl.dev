@@ -77,6 +77,6 @@ fun mainPage(
     }
 
     pageSection(SECTION_CONTACT, "Contact") {
-        contactSection()
+        contactSection(context)
     }
 }

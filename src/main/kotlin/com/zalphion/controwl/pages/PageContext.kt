@@ -6,6 +6,7 @@ import org.http4k.core.Uri
 
 data class PageContext(
     val siteUri: Uri,
+    val web3FormsKey: String, // publicly available
 
     val portraitAndrew: RasterImageMeta,
     val iconControwl: VectorImageMeta,

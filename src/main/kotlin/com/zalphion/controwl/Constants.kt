@@ -19,11 +19,11 @@ const val TERMS_PATH = "/terms.html"
 const val PRIVACY_PATH = "/privacy.html"
 
 private val URI_REPO_SERVER = Uri.of("https://github.com/Zalphion/Controwl-Server")
-val URI_SERVER_ISSUES = URI_REPO_SERVER.extend(Uri.of("issues"))
-fun serverIssueUri(number: Int) = URI_SERVER_ISSUES.extend(Uri.of(number.toString())).toString()
+fun serverIssueUri(number: Int) = URI_REPO_SERVER.extend(Uri.of("issues/$number")).toString()
 
-private fun serverViewUri(viewId: String) = URI_REPO_SERVER.extend(Uri.of("issues/views/$viewId")).toString()
+private fun serverViewUri(viewId: String) = URI_REPO_SERVER.extend(Uri.of("issues/views/$viewId"))
 val URI_SERVER_FEATURE_REQUESTS = serverViewUri("MDQ6VmlldzM5MjYw")
+val URI_SERVER_BUGS = serverViewUri("MDQ6VmlldzQzNDc4")
 
 val URI_SERVER_DISCUSSIONS = URI_REPO_SERVER.extend(Uri.of("discussions"))
 

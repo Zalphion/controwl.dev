@@ -165,7 +165,7 @@ private fun HEAD.boilerPlate(page: HtmlPage, context: PageContext) {
 
     if (!page.noIndex) {
         link(rel = "canonical") {
-            href = context.siteUri.path(page.path).toString()
+            uri = context.siteUri.path(page.path)
         }
     }
 
@@ -243,11 +243,15 @@ private fun HEAD.boilerPlate(page: HtmlPage, context: PageContext) {
 }
 
 private fun BODY.boilerPlate() {
+    script(src="/static/js/main.js") {}
+
     script(src="/static/alpinejs/cdn.min.js") {
         defer = true
     }
 
-    script(src="/static/js/main.js") {}
+    script(src = "https://web3forms.com/client/script.js") {
+        defer = true
+    }
 }
 
 
@@ -257,6 +261,6 @@ private fun HEAD.imageLink(image: ImageMeta, rel: String) {
         if (image is RasterImageMeta) {
             sizes = "${image.dimensions.width}x${image.dimensions.height}"
         }
-        href = image.uri.toString()
+        uri = image.uri
     }
 }

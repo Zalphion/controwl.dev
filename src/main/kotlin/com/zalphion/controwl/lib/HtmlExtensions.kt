@@ -3,6 +3,7 @@ package com.zalphion.controwl.lib
 import kotlinx.html.A
 import kotlinx.html.HTMLTag
 import kotlinx.html.IMG
+import kotlinx.html.LINK
 import kotlinx.html.META
 import org.http4k.core.Uri
 import org.http4k.core.parse
@@ -42,8 +43,8 @@ var IMG.size: Dimension?
     }
 
 var IMG.uri by uriAttribute("src")
-
 var A.uri by uriAttribute("href")
+var LINK.uri by uriAttribute("href")
 
 var META.property by stringAttribute("property")
 

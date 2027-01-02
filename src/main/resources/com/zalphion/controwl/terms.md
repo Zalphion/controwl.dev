@@ -258,7 +258,7 @@ You may not transfer your rights or obligations under these Terms without our co
 
 For questions concerning these Terms, contact us at:
 
-controwl (at) zalphion (dot) com
+https://controwl.dev/#contact
 
 ## 17. Self-Hosted Edition
 

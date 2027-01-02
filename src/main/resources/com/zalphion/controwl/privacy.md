@@ -152,4 +152,4 @@ Changes will be published on this page, with the effective date updated accordin
 
 For privacy-related questions or requests, contact us at:
 
-controwl (at) zalphion (dot) com
+https://controwl.dev/#contact
